@@ -1,0 +1,104 @@
+import { useState } from 'react'
+import { AnimatePresence, motion } from 'framer-motion'
+import { Plus } from 'lucide-react'
+import SectionHeading from './ui/SectionHeading'
+import Reveal from './ui/Reveal'
+import { TELEGRAM_SUPPORT_URL } from '../config/site'
+
+const FAQS = [
+  {
+    q: 'What is ONEZYRA?',
+    a: 'ONEZYRA is a digital platform that brings premium digital resources and exclusive content together in one place. You can unlock individual sections, or get full access to everything available.',
+  },
+  {
+    q: 'How can I access premium sections?',
+    a: "Choose the Individual Section option and click Apply Now. You'll be redirected to our official Telegram bot, which guides you through the rest of the process.",
+  },
+  {
+    q: 'How does full access work?',
+    a: 'Full Access unlocks all available sections in one complete option. Click Apply Now on the Full Access card and continue in our official Telegram bot.',
+  },
+  {
+    q: 'Where will I receive my purchased resources?',
+    a: 'Everything is handled through our official Telegram bot. That is where you complete the process and receive your access.',
+  },
+  {
+    q: 'How do I contact support?',
+    a: (
+      <>
+        Reach us through{' '}
+        <a href={TELEGRAM_SUPPORT_URL} target="_blank" rel="noopener noreferrer" className="text-violet-300 underline decoration-violet-300/30 underline-offset-4 hover:decoration-violet-300">
+          Telegram Support
+        </a>
+        . You'll also find the link in the footer of every page.
+      </>
+    ),
+  },
+]
+
+function Item({ q, a, open, onToggle, i }) {
+  const id = `faq-${i}`
+  return (
+    <div className="border-b border-line">
+      <h3>
+        <button
+          type="button"
+          onClick={onToggle}
+          aria-expanded={open}
+          aria-controls={`${id}-panel`}
+          id={`${id}-btn`}
+          className="group flex w-full items-center justify-between gap-6 py-6 text-left"
+        >
+          <span className={`text-base font-medium tracking-[-0.01em] transition-colors sm:text-lg ${open ? 'text-white' : 'text-soft group-hover:text-white'}`}>
+            {q}
+          </span>
+          <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full border transition-all duration-300 ${open ? 'rotate-45 border-violet-400/50 bg-violet-500/10' : 'border-line-strong group-hover:border-white/25'}`}>
+            <Plus className="h-4 w-4 text-white" />
+          </span>
+        </button>
+      </h3>
+      <AnimatePresence initial={false}>
+        {open && (
+          <motion.div
+            id={`${id}-panel`}
+            role="region"
+            aria-labelledby={`${id}-btn`}
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: 'auto', opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+            className="overflow-hidden"
+          >
+            <p className="max-w-2xl pb-6 pr-12 text-[15px] leading-relaxed text-muted">{a}</p>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  )
+}
+
+export default function FAQ() {
+  const [open, setOpen] = useState(0)
+  return (
+    <section id="faq" aria-labelledby="faq-title" className="relative py-24 sm:py-32">
+      <div className="container-x grid gap-12 lg:grid-cols-[1fr_1.6fr] lg:gap-20">
+        <div className="lg:sticky lg:top-28 lg:self-start">
+          <SectionHeading
+            id="faq-title"
+            align="left"
+            eyebrow="FAQ"
+            title="Questions, answered"
+            description="Everything you need to know before you get started."
+          />
+        </div>
+        <Reveal>
+          <div className="border-t border-line">
+            {FAQS.map((f, i) => (
+              <Item key={f.q} {...f} i={i} open={open === i} onToggle={() => setOpen(open === i ? -1 : i)} />
+            ))}
+          </div>
+        </Reveal>
+      </div>
+    </section>
+  )
+}
