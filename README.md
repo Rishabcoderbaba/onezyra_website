@@ -17,7 +17,7 @@ npm run preview    # preview the production build
 ## Telegram bot
 
 Every button (Get Started, all Apply Now buttons and Telegram Support) opens
-**https://t.me/Onezyra_OfficialBot** directly.
+**https://t.me/onezyra1010** directly.
 
 To change it, set `VITE_TELEGRAM_BOT_URL` in a `.env` file or edit `src/config/site.js`.
 

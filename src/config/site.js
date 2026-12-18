@@ -7,14 +7,14 @@
  *  fallback string below. Format: https://t.me/YourBotUsername
  */
 export const TELEGRAM_BOT_URL =
-  import.meta.env.VITE_TELEGRAM_BOT_URL || 'https://t.me/Onezyra_OfficialBot'
+  import.meta.env.VITE_TELEGRAM_BOT_URL || 'https://t.me/onezyra1010'
 
 /** Support link (defaults to the same bot). */
 export const TELEGRAM_SUPPORT_URL =
   import.meta.env.VITE_TELEGRAM_SUPPORT_URL || TELEGRAM_BOT_URL
 
 /**
- * false → every button opens the bot directly (https://t.me/Onezyra_OfficialBot).
+ * false → every button opens the bot directly (https://t.me/onezyra1010).
  * true  → buttons add ?start=<payload> so the bot knows which option was picked.
  */
 export const USE_START_PAYLOADS = false
