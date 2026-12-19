@@ -5,6 +5,8 @@ import Offerings from './components/Offerings'
 import HowItWorks from './components/HowItWorks'
 import About from './components/About'
 import FAQ from './components/FAQ'
+import Reviews from './components/Reviews'
+import CTA from './components/CTA'
 import Footer from './components/Footer'
 
 export default function App() {
@@ -19,7 +21,9 @@ export default function App() {
         <Offerings />
         <HowItWorks />
         <About />
+        <Reviews />
         <FAQ />
+        <CTA />
       </main>
       <Footer />
     </MotionConfig>

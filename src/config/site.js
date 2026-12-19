@@ -28,6 +28,13 @@ export const PAYLOADS = {
   support: 'support',
 }
 
+/**
+ * Real customer reviews only. The Reviews section stays hidden while this is empty.
+ * Add feedback your clients actually sent you (ask their permission first):
+ *   { name: 'Aman', note: 'Full Access member', text: 'What they wrote…' },
+ */
+export const REVIEWS = []
+
 export const NAV_LINKS = [
   { label: 'Offerings', href: '#offerings' },
   { label: 'How it works', href: '#how-it-works' },

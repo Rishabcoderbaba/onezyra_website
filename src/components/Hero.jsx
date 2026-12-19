@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion'
-import { ArrowRight, ArrowUpRight } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, ShieldCheck, Zap, UserX } from 'lucide-react'
+import BotPreview from './BotPreview'
 import Button from './ui/Button'
 import { ease } from './ui/Reveal'
 import { PAYLOADS } from '../config/site'
@@ -59,38 +60,61 @@ function Backdrop() {
   )
 }
 
+const TRUST = [
+  { icon: ShieldCheck, t: 'Official Telegram bot' },
+  { icon: UserX, t: 'No sign-up needed' },
+  { icon: Zap, t: 'Continue in seconds' },
+]
+
 export default function Hero() {
   return (
     <section id="top" className="relative isolate flex min-h-[100svh] items-center overflow-hidden pt-28 pb-20 sm:pt-32">
       <Backdrop />
 
-      <div className="container-x relative flex flex-col items-center text-center">
-        <motion.h1
-          {...fade(0.15)}
-          className="max-w-4xl text-[2.6rem] font-semibold leading-[1.04] tracking-[-0.045em] sm:text-6xl md:text-7xl lg:text-[5.25rem]"
-        >
-          <span className="block text-white">Everything You Need.</span>
-          <span className="text-gradient block pb-1">One Platform.</span>
-        </motion.h1>
+      <div className="container-x relative grid items-center gap-16 lg:grid-cols-[1.12fr_1fr] lg:gap-10">
+        <div className="flex flex-col items-center text-center lg:items-start lg:text-left">
+          <motion.h1
+            {...fade(0.1)}
+            className="max-w-3xl text-[2.6rem] font-semibold leading-[1.04] tracking-[-0.045em] sm:text-6xl md:text-7xl lg:text-[4.3rem] xl:text-[4.8rem]"
+          >
+            <span className="block text-white">Everything<br />You Need.</span>
+            <span className="text-gradient block pb-1">One Platform.</span>
+          </motion.h1>
 
-        <motion.p
-          {...fade(0.28)}
-          className="mt-6 max-w-xl text-base leading-relaxed text-muted sm:text-lg"
-        >
-          Explore premium digital resources, unlock exclusive content and access powerful tools with ONEZYRA.
-        </motion.p>
+          <motion.p {...fade(0.22)} className="mt-6 max-w-lg text-base leading-relaxed text-muted sm:text-lg">
+            Explore premium digital resources, unlock exclusive content and access powerful tools with ONEZYRA.
+          </motion.p>
 
-        <motion.div {...fade(0.4)} className="mt-10 flex w-full flex-col items-center justify-center gap-3 sm:w-auto sm:flex-row">
-          <Button href="#offerings" variant="ghost" size="lg" className="w-full sm:w-auto">
-            Explore Offerings
-            <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" />
-          </Button>
-          <Button href={telegramLink(PAYLOADS.getStarted)} external variant="violet" size="lg" className="w-full sm:w-auto">
-            Get Started
-            <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-          </Button>
+          <motion.div {...fade(0.34)} className="mt-10 flex w-full flex-col items-center gap-3 sm:w-auto sm:flex-row">
+            <Button href="#offerings" variant="ghost" size="lg" className="w-full sm:w-auto">
+              Explore Offerings
+              <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" />
+            </Button>
+            <Button href={telegramLink(PAYLOADS.getStarted)} external variant="violet" size="lg" className="w-full sm:w-auto">
+              Get Started
+              <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+            </Button>
+          </motion.div>
+
+          <motion.ul {...fade(0.46)} className="mt-10 flex flex-wrap justify-center gap-x-6 gap-y-3 text-sm text-muted lg:justify-start">
+            {TRUST.map(({ icon: Icon, t }) => (
+              <li key={t} className="flex items-center gap-2">
+                <Icon className="h-4 w-4 text-violet-300/80" strokeWidth={1.75} />
+                {t}
+              </li>
+            ))}
+          </motion.ul>
+        </div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 30, rotateX: 10 }}
+          animate={{ opacity: 1, y: 0, rotateX: 0 }}
+          transition={{ duration: 1.1, delay: 0.4, ease }}
+          style={{ transformPerspective: 1200 }}
+          className="w-full"
+        >
+          <BotPreview />
         </motion.div>
-
       </div>
     </section>
   )
