@@ -34,7 +34,23 @@ export const PAYLOADS = {
  * Add feedback your clients actually sent you (ask their permission first):
  *   { name: 'Aman', note: 'Full Access member', text: 'What they wrote…' },
  */
-export const REVIEWS = []
+/** College demo build: these are SAMPLE reviews, shown with a visible label. */
+export const REVIEWS_ARE_SAMPLES = true
+
+export const REVIEWS = [
+  { name: 'Aarav Sharma', note: 'Guide: Career & Jobs', rating: 5, text: 'Really useful platform. Everything is organised nicely!' },
+  { name: 'Rahul Verma', note: 'Guide: Online Courses', rating: 5, text: 'Found the interface very simple and easy to use.' },
+  { name: 'Ananya Singh', note: 'Guide: Skill Development', rating: 5, text: 'Good initiative for students looking for opportunities.' },
+  { name: 'Aditya Patel', note: 'Guide: Career Guidance', rating: 5, text: 'Looking forward to exploring more features.' },
+  { name: 'Priya Mishra', note: 'Guide: Online Learning', rating: 5, text: 'Clean design and easy navigation.' },
+  { name: 'Rohan Gupta', note: 'Guide: Job Opportunities', rating: 5, text: 'Interesting concept with multiple useful sections.' },
+  { name: 'Sneha Yadav', note: 'Guide: Digital Skills', rating: 5, text: 'Really like how everything is organised.' },
+  { name: 'Karan Mehta', note: 'Guide: Student Resources', rating: 5, text: 'Excited to see more updates!' },
+  { name: 'Ishita Joshi', note: 'Guide: Career & Jobs', rating: 5, text: 'Simple and beginner-friendly platform.' },
+  { name: 'Arjun Kumar', note: 'Guide: Online Courses', rating: 5, text: 'Useful concept with great potential.' },
+  { name: 'Neha Sharma', note: 'Guide: Skill Development', rating: 5, text: 'Looking forward to learning more through ONEZYRA.' },
+  { name: 'Vivek Pandey', note: 'Guide: Student Guidance', rating: 5, text: 'Good platform with a lot of interesting features.' },
+]
 
 export const NAV_LINKS = [
   { label: 'Offerings', href: '#offerings' },
