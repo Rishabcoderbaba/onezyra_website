@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://onezyra-website.vercel.app/sitemap.xml
+Sitemap: https://www.onezyra.in/sitemap.xml

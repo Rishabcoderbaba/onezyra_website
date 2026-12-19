@@ -51,7 +51,7 @@ For better link previews, add an `og:image` (1200×630) and `og:url` in `index.h
 
 - `npm run build` pre-renders the page into `dist/index.html`, so Google sees all the text without running JavaScript.
 - Title, description, keywords, canonical URL, Open Graph image (`public/og-image.png`) and JSON-LD (Organization, WebSite, FAQPage) are in `index.html`.
-- `public/sitemap.xml` and `public/robots.txt` point to https://onezyra-website.vercel.app/. If you add a custom domain, update both files plus the URLs in `index.html`.
+- `public/sitemap.xml` and `public/robots.txt` point to https://www.onezyra.in/. If you add a custom domain, update both files plus the URLs in `index.html`.
 - To get indexed faster, add the site in Google Search Console. Paste the verification meta tag where `index.html` shows the comment, then submit `sitemap.xml`.
 
 ## Security
