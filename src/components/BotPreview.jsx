@@ -16,7 +16,6 @@ const timings = [700, 700, 900, 1300, 1100, 3200]
 function Bubble({ me, children }) {
   return (
     <motion.div
-      layout
       initial={{ opacity: 0, y: 10, scale: 0.98 }}
       animate={{ opacity: 1, y: 0, scale: 1 }}
       transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
@@ -64,7 +63,7 @@ export default function BotPreview() {
 
         {/* chat */}
         <div className="flex h-[23.5rem] flex-col justify-end gap-2.5 overflow-hidden px-4 py-4 sm:h-[21.5rem]" aria-hidden="true">
-          <AnimatePresence mode="popLayout">
+          <AnimatePresence initial={false}>
             {step >= 1 && (
               <Bubble me key="start">
                 <span className="flex items-center gap-1.5">/start <CheckCheck className="h-3.5 w-3.5 opacity-70" /></span>
@@ -76,7 +75,6 @@ export default function BotPreview() {
             {step >= 3 && (
               <motion.div
                 key="opts"
-                layout
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.35 }}

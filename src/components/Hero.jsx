@@ -73,9 +73,16 @@ export default function Hero() {
 
       <div className="container-x relative grid items-center gap-16 lg:grid-cols-[1.12fr_1fr] lg:gap-10">
         <div className="flex flex-col items-center text-center lg:items-start lg:text-left">
+          <motion.div {...fade(0.02)}>
+            <span className="inline-flex items-center gap-2 rounded-full border border-violet-400/25 bg-violet-500/[0.08] py-1.5 pl-2 pr-3.5 text-xs font-medium text-violet-100 backdrop-blur">
+              <span className="rounded-full bg-violet-500 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.08em] text-white">New</span>
+              Early access · Just launched
+            </span>
+          </motion.div>
+
           <motion.h1
             {...fade(0.1)}
-            className="max-w-3xl text-[2.6rem] font-semibold leading-[1.04] tracking-[-0.045em] sm:text-6xl md:text-7xl lg:text-[4.3rem] xl:text-[4.8rem]"
+            className="mt-7 max-w-3xl text-[2.6rem] font-semibold leading-[1.04] tracking-[-0.045em] sm:text-6xl md:text-7xl lg:text-[4.3rem] xl:text-[4.8rem]"
           >
             <span className="block text-white">Everything<br />You Need.</span>
             <span className="text-gradient block pb-1">One Platform.</span>

@@ -26,6 +26,7 @@ export const PAYLOADS = {
   individualSection: 'individual_section',
   fullAccess: 'full_access',
   support: 'support',
+  feedback: 'feedback',
 }
 
 /**
