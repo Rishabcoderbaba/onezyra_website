@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { AnimatePresence, motion } from 'framer-motion'
+import { motion } from 'framer-motion'
 import { Plus } from 'lucide-react'
 import SectionHeading from './ui/SectionHeading'
 import Reveal from './ui/Reveal'
@@ -9,6 +9,14 @@ const FAQS = [
   {
     q: 'What is ONEZYRA?',
     a: 'ONEZYRA is a digital platform that brings premium digital resources and exclusive content together in one place. You can unlock individual sections, or get full access to everything available.',
+  },
+  {
+    q: 'What guides are available on ONEZYRA?',
+    a: 'ONEZYRA has guides on high-paying jobs, jobs and career, easy ways to earn online, and a Safe Loan Guide based on RBI rules. Pick a guide and continue on our official Telegram bot.',
+  },
+  {
+    q: 'Does ONEZYRA give loans?',
+    a: 'No. ONEZYRA does not give loans and is not a lender. Our Safe Loan Guide helps you choose RBI-regulated banks and NBFCs, understand your rights and spot fake loan apps.',
   },
   {
     q: 'How can I access premium sections?',
@@ -57,22 +65,19 @@ function Item({ q, a, open, onToggle, i }) {
           </span>
         </button>
       </h3>
-      <AnimatePresence initial={false}>
-        {open && (
-          <motion.div
-            id={`${id}-panel`}
-            role="region"
-            aria-labelledby={`${id}-btn`}
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: 'auto', opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-            className="overflow-hidden"
-          >
-            <p className="max-w-2xl pb-6 pr-12 text-[15px] leading-relaxed text-muted">{a}</p>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      <motion.div
+        id={`${id}-panel`}
+        role="region"
+        aria-labelledby={`${id}-btn`}
+        aria-hidden={!open}
+        initial={false}
+        animate={{ height: open ? 'auto' : 0, opacity: open ? 1 : 0 }}
+        transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+        className="overflow-hidden"
+        style={open ? undefined : { height: 0, opacity: 0 }}
+      >
+        <p className="max-w-2xl pb-6 pr-12 text-[15px] leading-relaxed text-muted">{a}</p>
+      </motion.div>
     </div>
   )
 }

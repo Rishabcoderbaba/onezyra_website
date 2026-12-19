@@ -2,6 +2,7 @@ import { MotionConfig } from 'framer-motion'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import Offerings from './components/Offerings'
+import Guides from './components/Guides'
 import HowItWorks from './components/HowItWorks'
 import About from './components/About'
 import FAQ from './components/FAQ'
@@ -19,6 +20,7 @@ export default function App() {
       <main>
         <Hero />
         <Offerings />
+        <Guides />
         <HowItWorks />
         <About />
         <Reviews />
