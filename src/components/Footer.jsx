@@ -20,7 +20,7 @@ export default function Footer() {
         <div className="flex flex-col gap-10 md:flex-row md:items-start md:justify-between">
           <div className="max-w-xs">
             <Logo />
-            <p className="mt-4 text-sm leading-relaxed text-muted">Unlock Your Potential.</p>
+            <p className="mt-4 text-sm leading-relaxed text-muted">ONEZYRA (One Zyra) · Unlock Your Potential.</p>
           </div>
 
           <nav aria-label="Footer" className="flex flex-col gap-10 sm:flex-row sm:gap-16">

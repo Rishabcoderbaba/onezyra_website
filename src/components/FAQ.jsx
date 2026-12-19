@@ -8,7 +8,7 @@ import { TELEGRAM_SUPPORT_URL } from '../config/site'
 const FAQS = [
   {
     q: 'What is ONEZYRA?',
-    a: 'ONEZYRA is a digital platform that brings premium digital resources and exclusive content together in one place. You can unlock individual sections, or get full access to everything available.',
+    a: 'ONEZYRA (also written One Zyra) is a digital platform that brings premium digital resources and exclusive content together in one place. You can unlock individual sections, or get full access to everything available.',
   },
   {
     q: 'What guides are available on ONEZYRA?',

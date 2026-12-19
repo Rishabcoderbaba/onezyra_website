@@ -26,7 +26,7 @@ export default function About() {
           </Reveal>
           <Reveal delay={0.1}>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-soft">
-              ONEZYRA brings digital resources and exclusive content together in one simple, accessible platform. Our
+              ONEZYRA (One Zyra) brings digital resources and exclusive content together in one simple, accessible platform. Our
               goal is to make discovering and accessing digital resources effortless.
             </p>
           </Reveal>
