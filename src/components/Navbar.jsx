@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { Menu, X, ArrowUpRight } from 'lucide-react'
 import Logo from './ui/Logo'
 import Button from './ui/Button'
+import InstallApp from './InstallApp'
 import { NAV_LINKS, PAYLOADS } from '../config/site'
 import { telegramLink } from '../lib/telegram'
 
@@ -49,7 +50,8 @@ export default function Navbar() {
             ))}
           </ul>
 
-          <div className="hidden md:block">
+          <div className="hidden items-center gap-2 md:flex">
+            <InstallApp />
             <Button href={telegramLink(PAYLOADS.getStarted)} external size="sm">
               Get Started
               <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:-translate-y-px group-hover:translate-x-px" />
@@ -97,7 +99,8 @@ export default function Navbar() {
                 </motion.li>
               ))}
             </ul>
-            <div className="container-x mt-8">
+            <div className="container-x mt-8 space-y-3">
+              <InstallApp full />
               <Button href={telegramLink(PAYLOADS.getStarted)} external size="lg" className="w-full">
                 Get Started <ArrowUpRight className="h-4 w-4" />
               </Button>

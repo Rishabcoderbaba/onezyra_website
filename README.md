@@ -59,3 +59,11 @@ For better link previews, add an `og:image` (1200×630) and `og:url` in `index.h
 - HTTPS/SSL is automatic on Vercel.
 - `vercel.json` sets the security headers: HSTS, Content-Security-Policy, X-Frame-Options, X-Content-Type-Options, Referrer-Policy, Permissions-Policy and COOP/CORP. It also long-caches the hashed assets.
 - If you later add outside scripts (analytics, chat widgets), allow their domains in the CSP in `vercel.json`.
+
+## App (PWA)
+
+The site can be installed as an app on Android, iPhone and desktop:
+- `public/manifest.webmanifest` sets the app name, colours and icons (`public/icons/`).
+- `public/sw.js` is the service worker. It caches the app so it opens fast and works offline. Bump `CACHE` in it after big changes.
+- The **Install app** button (menu bar and mobile menu) opens the browser's install prompt. Where the browser has no prompt (iPhone Safari), it shows the steps instead.
+- For the Play Store: enter https://www.onezyra.in at https://www.pwabuilder.com to package it as an Android app.
