@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Coins, Landmark, GraduationCap, BriefcaseBusiness, ArrowRight, ArrowUpRight, Check, Mic, MapPinned, Drama, Flag, Ship, Theater, Tractor, Sparkle, ShoppingBag, Podcast, Scissors, Sparkles, Store, ShoppingCart, Orbit, Globe, Megaphone, Camera, Building2, Handshake, Bot, Hash, BookOpen } from 'lucide-react'
+import { Coins, Landmark, GraduationCap, BriefcaseBusiness, ArrowRight, ArrowUpRight, Check, Mic, MapPinned, Drama, Flag, Ship, Theater, Tractor, Sparkle, ShoppingBag, Podcast, Scissors, Sparkles, Store, ShoppingCart, Orbit, Globe, Megaphone, Camera, Building2, Handshake, Bot, Hash, BookOpen, CreditCard, Smartphone, Wallet, ShieldCheck, PhoneCall } from 'lucide-react'
 import SectionHeading from './ui/SectionHeading'
 import Reveal from './ui/Reveal'
 import Modal from './ui/Modal'
@@ -33,16 +33,42 @@ const CATEGORIES = [
     id: 'loan',
     icon: Landmark,
     title: 'Loan Services',
-    text: 'Explore financial services from banks and loan providers, and apply directly with the provider you choose.',
+    text: 'Borrow smart. Borrow safe. Easy-apply loan apps and one simple form that connects you with multiple lenders.',
     cta: 'Explore Loan Options',
-    intro: 'Compare loan options from banks and loan providers in one place, then apply directly with the one you choose.',
-    provides: [
-      'Loan options from banks and independent loan providers',
-      'Loan amount, interest rate, APR, tenure and fees, wherever verified',
-      'Eligibility, so you know before you apply',
-      'Official application links to the provider itself',
-      'Our Safe Loan Guide: RBI rules, your rights and how to spot fake loan apps',
+    ctaLong: 'Find your loan on Telegram',
+    headline: 'The right loan, from the right place.',
+    intro: 'Easy-apply loan apps and lenders in one place. Compare the real cost, then apply directly on their official link.',
+    badges: ['One form, many lenders', 'Compare before you apply', 'Safe Loan Guide included'],
+    examplesTitle: 'Loan options you can explore',
+    moreWide: true,
+    examples: [
+      [CreditCard, 'Personal loans'],
+      [Smartphone, 'Instant app loans'],
+      [GraduationCap, 'Student loans'],
+      [Store, 'Small business loans'],
+      [Coins, 'Gold loans'],
+      [Wallet, 'Salary advance'],
+      [Sparkle, '+ more options'],
     ],
+    highlight: {
+      icon: PhoneCall,
+      title: 'Skip the search. Let lenders come to you.',
+      text: 'Fill one simple form through our partner link. With your consent, your details reach multiple loan providers, and the ones that match your profile call you with offers. No more going from app to app.',
+    },
+    provides: [
+      ['Loan details:', 'amount, interest rate, APR, tenure and fees'],
+      ['Who can apply:', 'eligibility and documents needed'],
+      ['Where to apply:', "the lender's official link"],
+    ],
+    guide: {
+      title: 'Inside our Safe Loan Guide',
+      items: [
+        'How to check if a lender is RBI-regulated',
+        'How to read the Key Fact Statement and real APR',
+        'How to spot a fake loan app in 30 seconds',
+        'Your rights, and where to complain',
+      ],
+    },
     accent: { ring: 'hover:border-sky-400/40', icon: 'text-sky-300', chip: 'bg-sky-400/10 border-sky-400/25', glow: 'rgba(56,189,248,0.14)', btn: 'text-sky-300', bar: 'from-sky-400/70' },
   },
   {
@@ -147,7 +173,7 @@ function Card({ c, onOpen }) {
 }
 
 function Detail({ c }) {
-  const { icon: Icon, title, headline, intro, badges, examples, examplesTitle, moreWide, provides, story, accent, cta, ctaLong, id } = c
+  const { icon: Icon, title, headline, intro, badges, examples, examplesTitle, moreWide, highlight, provides, guide, story, accent, cta, ctaLong, id } = c
   return (
     <div>
       <div className={`h-1 w-full bg-gradient-to-r ${accent.bar} to-transparent`} />
@@ -185,7 +211,17 @@ function Detail({ c }) {
           </>
         )}
 
-        <p className="mt-8 text-xs font-medium uppercase tracking-[0.16em] text-muted">{examples ? (id === 'jobs' ? 'For every job, you get' : 'For every course, you get') : badges ? "Inside, you'll find" : 'What ONEZYRA provides'}</p>
+        {highlight && (
+          <div className={`mt-7 flex gap-4 rounded-2xl border p-5 ${accent.chip}`}>
+            <highlight.icon className={`mt-0.5 h-5 w-5 shrink-0 ${accent.icon}`} strokeWidth={1.75} />
+            <div>
+              <p className="text-[15px] font-semibold text-white">{highlight.title}</p>
+              <p className="mt-1.5 text-sm leading-relaxed text-soft">{highlight.text}</p>
+            </div>
+          </div>
+        )}
+
+        <p className="mt-8 text-xs font-medium uppercase tracking-[0.16em] text-muted">{examples ? ({ jobs: 'For every job, you get', courses: 'For every course, you get', loan: 'For every option, you get' }[id]) : badges ? "Inside, you'll find" : 'What ONEZYRA provides'}</p>
         <ul className="mt-4 space-y-3">
           {provides.map((p) => (
             <li key={Array.isArray(p) ? p[0] : p} className="flex gap-3 text-[15px] leading-snug text-soft">
@@ -202,6 +238,20 @@ function Detail({ c }) {
             </li>
           ))}
         </ul>
+
+        {guide && (
+          <div className="mt-7 rounded-2xl border border-line bg-white/[0.03] p-5">
+            <p className="text-xs font-medium uppercase tracking-[0.16em] text-muted">{guide.title}</p>
+            <ul className="mt-3 grid gap-2.5 sm:grid-cols-2">
+              {guide.items.map((g) => (
+                <li key={g} className="flex gap-2.5 text-sm leading-snug text-soft">
+                  <ShieldCheck className={`mt-0.5 h-4 w-4 shrink-0 ${accent.icon}`} strokeWidth={1.75} />
+                  {g}
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
 
         {story && (
           <blockquote className="mt-7 rounded-2xl border border-line bg-white/[0.03] px-5 py-4 text-[15px] leading-relaxed text-soft">
