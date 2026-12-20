@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Coins, Landmark, GraduationCap, BriefcaseBusiness, ArrowRight, ArrowUpRight, Check } from 'lucide-react'
+import { Coins, Landmark, GraduationCap, BriefcaseBusiness, ArrowRight, ArrowUpRight, Check, Mic, MapPinned, Drama, Flag, Ship, Theater, Tractor, Sparkle } from 'lucide-react'
 import SectionHeading from './ui/SectionHeading'
 import Reveal from './ui/Reveal'
 import Modal from './ui/Modal'
@@ -64,15 +64,28 @@ const CATEGORIES = [
     id: 'jobs',
     icon: BriefcaseBusiness,
     title: 'Unique Job Opportunities',
-    text: 'Find traditional and unconventional professions, flexible jobs and freelance work you may not have heard of.',
+    text: 'Jobs you never knew existed. 100+ unique job profiles, from AI voice actor to yacht steward, beyond the usual 9-to-5.',
     cta: 'Explore Jobs',
-    intro: 'Job ideas beyond the usual, from traditional roles to unconventional professions like golf caddie, plus flexible and freelance work.',
+    ctaLong: 'See all 100+ jobs on Telegram',
+    headline: 'Jobs you never knew existed.',
+    intro: 'Why stick to the usual 9-to-5? We have collected 100+ unique job profiles, from remote gigs to once-in-a-lifetime roles.',
+    badges: ['100+ job profiles', 'Remote & on-site', 'Beyond the 9-to-5'],
+    examplesTitle: 'A few of the profiles inside',
+    examples: [
+      [Mic, 'Hindi voice actor for AI'],
+      [MapPinned, 'Local guide for foreigners'],
+      [Drama, 'Baseball mascot'],
+      [Flag, 'Golf bag carrier'],
+      [Ship, 'Yacht steward'],
+      [Theater, 'Stage manager'],
+      [Tractor, 'Farm manager'],
+      [Sparkle, '+ 100 more'],
+    ],
     provides: [
-      'Traditional and unconventional professions you may not have heard of',
-      'Flexible jobs and freelance opportunities',
-      'Job description, location and eligibility for each',
-      'Salary information, wherever verified',
-      'Safety information and official application links',
+      ['What the job is:', 'a simple explanation of the role and a typical day'],
+      ['Who can apply:', 'eligibility, skills and location'],
+      ['What it pays:', 'salary details, wherever verified'],
+      ['Where to apply:', 'official application links'],
     ],
     accent: { ring: 'hover:border-orange-400/40', icon: 'text-orange-300', chip: 'bg-orange-400/10 border-orange-400/25', glow: 'rgba(251,146,60,0.14)', btn: 'text-orange-300', bar: 'from-orange-400/70' },
   },
@@ -112,7 +125,7 @@ function Card({ c, onOpen }) {
 }
 
 function Detail({ c }) {
-  const { icon: Icon, title, headline, intro, badges, provides, story, accent, cta, ctaLong, id } = c
+  const { icon: Icon, title, headline, intro, badges, examples, examplesTitle, provides, story, accent, cta, ctaLong, id } = c
   return (
     <div>
       <div className={`h-1 w-full bg-gradient-to-r ${accent.bar} to-transparent`} />
@@ -131,7 +144,26 @@ function Detail({ c }) {
           </div>
         )}
 
-        <p className="mt-8 text-xs font-medium uppercase tracking-[0.16em] text-muted">{badges ? "Inside, you'll find" : 'What ONEZYRA provides'}</p>
+        {examples && (
+          <>
+            <p className="mt-8 text-xs font-medium uppercase tracking-[0.16em] text-muted">{examplesTitle}</p>
+            <ul className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4">
+              {examples.map(([ExIcon, label], k) => (
+                <li
+                  key={label}
+                  className={`flex flex-col gap-2.5 rounded-xl border p-3 text-[13px] font-medium leading-snug ${
+                    k === examples.length - 1 ? 'border-dashed border-line-strong text-muted' : 'border-line bg-white/[0.03] text-white'
+                  }`}
+                >
+                  <ExIcon className={`h-4 w-4 ${accent.icon}`} strokeWidth={1.75} />
+                  {label}
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
+
+        <p className="mt-8 text-xs font-medium uppercase tracking-[0.16em] text-muted">{examples ? 'For every job, you get' : badges ? "Inside, you'll find" : 'What ONEZYRA provides'}</p>
         <ul className="mt-4 space-y-3">
           {provides.map((p) => (
             <li key={Array.isArray(p) ? p[0] : p} className="flex gap-3 text-[15px] leading-snug text-soft">
