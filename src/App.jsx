@@ -5,6 +5,7 @@ import Guides from './components/Guides'
 import HowItWorks from './components/HowItWorks'
 import About from './components/About'
 import Mission from './components/Mission'
+import Tour from './components/Tour'
 import FAQ from './components/FAQ'
 import Reviews from './components/Reviews'
 import CTA from './components/CTA'
@@ -22,6 +23,7 @@ export default function App() {
         <About />
         <Guides />
         <HowItWorks />
+        <Tour />
         <Mission />
         <Reviews />
         <FAQ />
