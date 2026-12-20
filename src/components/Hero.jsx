@@ -1,9 +1,9 @@
 import { motion } from 'framer-motion'
-import { ArrowRight, ArrowUpRight, ShieldCheck, Zap, UserX } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, ShieldCheck, Users, UserX } from 'lucide-react'
 import BotPreview from './BotPreview'
 import Button from './ui/Button'
 import { ease } from './ui/Reveal'
-import { PAYLOADS } from '../config/site'
+import { PAYLOADS, TELEGRAM_SUBSCRIBERS } from '../config/site'
 import { telegramLink } from '../lib/telegram'
 
 const fade = (delay) => ({
@@ -63,7 +63,7 @@ function Backdrop() {
 const TRUST = [
   { icon: ShieldCheck, t: 'Official Telegram bot' },
   { icon: UserX, t: 'No sign-up needed' },
-  { icon: Zap, t: 'Continue in seconds' },
+  { icon: Users, t: `${TELEGRAM_SUBSCRIBERS} Telegram subscribers` },
 ]
 
 export default function Hero() {

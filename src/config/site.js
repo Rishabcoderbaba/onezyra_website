@@ -36,6 +36,9 @@ export const PAYLOADS = {
  */
 export const REVIEWS = []
 
+/** Real subscriber count of t.me/onezyra1010 (2,774 on 20 Dec 2026). Update as it grows. */
+export const TELEGRAM_SUBSCRIBERS = '2,700+'
+
 export const NAV_LINKS = [
   { label: 'About', href: '#about' },
   { label: 'Services', href: '#services' },

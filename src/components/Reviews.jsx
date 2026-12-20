@@ -2,7 +2,7 @@ import { Quote, MessageSquareHeart, ArrowUpRight } from 'lucide-react'
 import SectionHeading from './ui/SectionHeading'
 import Reveal from './ui/Reveal'
 import Button from './ui/Button'
-import { REVIEWS, PAYLOADS } from '../config/site'
+import { REVIEWS, PAYLOADS, TELEGRAM_SUBSCRIBERS } from '../config/site'
 import { telegramLink } from '../lib/telegram'
 
 /** Until real reviews exist, invite early members to share feedback. */
@@ -19,10 +19,10 @@ function FeedbackInvite() {
             </span>
             <div className="relative flex-1">
               <h2 id="feedback-title" className="text-2xl font-semibold tracking-[-0.03em] text-white sm:text-3xl">
-                Be one of our first members
+                Join the ONEZYRA community
               </h2>
               <p className="mt-2 max-w-lg text-[15px] leading-relaxed text-muted">
-                ONEZYRA just launched. Tried it already? Tell us what you think. Your feedback shapes what we add next.
+                Join {TELEGRAM_SUBSCRIBERS} people already following ONEZYRA on Telegram. Tried it already? Tell us what you think. Your feedback shapes what we add next.
               </p>
             </div>
             <Button href={telegramLink(PAYLOADS.feedback)} external variant="ghost" size="lg" className="relative w-full md:w-auto">

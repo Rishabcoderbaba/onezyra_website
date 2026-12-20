@@ -1,55 +1,96 @@
-import { Coins, Landmark, GraduationCap, BriefcaseBusiness, ArrowUpRight } from 'lucide-react'
+import { useState } from 'react'
+import { Coins, Landmark, GraduationCap, BriefcaseBusiness, ArrowRight, ArrowUpRight, Check, TriangleAlert } from 'lucide-react'
 import SectionHeading from './ui/SectionHeading'
 import Reveal from './ui/Reveal'
+import Modal from './ui/Modal'
+import Button from './ui/Button'
 import { PAYLOADS } from '../config/site'
 import { telegramLink } from '../lib/telegram'
 
 // Each category carries its own accent (green, blue, purple, orange).
 const CATEGORIES = [
   {
+    id: 'earn',
     icon: Coins,
     title: 'Easy to Earn Money',
     text: 'Discover earning apps, games, reward-based platforms and other ways to build an additional income.',
     cta: 'Explore & Earn',
-    accent: { ring: 'hover:border-emerald-400/40', icon: 'text-emerald-300', chip: 'bg-emerald-400/10 border-emerald-400/25', glow: 'rgba(52,211,153,0.14)', btn: 'text-emerald-300' },
+    intro: 'A curated guide to apps and platforms where you can earn an additional income from your phone or laptop.',
+    provides: [
+      'Earning apps, games and reward-based platforms, in one list',
+      'How each one pays you, and what you need to start',
+      'Eligibility and step-by-step instructions to get started',
+      'The risks to know before you sign up',
+      'Official links only, so you land on the real app',
+    ],
+    note: 'Earnings are never guaranteed. Never pay a fee to "unlock" earnings on any app.',
+    accent: { ring: 'hover:border-emerald-400/40', icon: 'text-emerald-300', chip: 'bg-emerald-400/10 border-emerald-400/25', glow: 'rgba(52,211,153,0.14)', btn: 'text-emerald-300', bar: 'from-emerald-400/70' },
   },
   {
+    id: 'loan',
     icon: Landmark,
     title: 'Loan Services',
     text: 'Explore financial services from banks and loan providers, and apply directly with the provider you choose.',
     cta: 'Explore Loan Options',
-    note: 'ONEZYRA does not provide or approve loans.',
-    accent: { ring: 'hover:border-sky-400/40', icon: 'text-sky-300', chip: 'bg-sky-400/10 border-sky-400/25', glow: 'rgba(56,189,248,0.14)', btn: 'text-sky-300' },
+    intro: 'Compare loan options from banks and loan providers in one place, then apply directly with the one you choose.',
+    provides: [
+      'Loan options from banks and independent loan providers',
+      'Loan amount, interest rate, APR, tenure and fees, wherever verified',
+      'Eligibility, so you know before you apply',
+      'Official application links to the provider itself',
+      'Our Safe Loan Guide: RBI rules, your rights and how to spot fake loan apps',
+    ],
+    note: 'ONEZYRA does not provide or approve loans. Every decision is made by the lender. Borrow only from RBI-regulated banks and NBFCs.',
+    accent: { ring: 'hover:border-sky-400/40', icon: 'text-sky-300', chip: 'bg-sky-400/10 border-sky-400/25', glow: 'rgba(56,189,248,0.14)', btn: 'text-sky-300', bar: 'from-sky-400/70' },
   },
   {
+    id: 'courses',
     icon: GraduationCap,
     title: 'Courses & Skills',
     text: 'Premium digital courses on practical skills, from AI for Business and Excel to salary negotiation.',
     cta: 'Start Learning',
-    accent: { ring: 'hover:border-violet-400/40', icon: 'text-violet-300', chip: 'bg-violet-400/10 border-violet-400/25', glow: 'rgba(167,139,250,0.16)', btn: 'text-violet-300' },
+    intro: 'Premium digital courses that teach practical skills you can use at work, in business and in life.',
+    provides: [
+      'Courses such as AI for Business, Excel, Numerology, Salary Negotiation and Professional Performance',
+      'A clear description and syllabus for every course',
+      'Duration and learning format, so you can plan your time',
+      'Simple enrollment through our official Telegram bot',
+    ],
+    accent: { ring: 'hover:border-violet-400/40', icon: 'text-violet-300', chip: 'bg-violet-400/10 border-violet-400/25', glow: 'rgba(167,139,250,0.16)', btn: 'text-violet-300', bar: 'from-violet-400/70' },
   },
   {
+    id: 'jobs',
     icon: BriefcaseBusiness,
     title: 'Unique Job Opportunities',
     text: 'Find traditional and unconventional professions, flexible jobs and freelance work you may not have heard of.',
     cta: 'Explore Jobs',
-    accent: { ring: 'hover:border-orange-400/40', icon: 'text-orange-300', chip: 'bg-orange-400/10 border-orange-400/25', glow: 'rgba(251,146,60,0.14)', btn: 'text-orange-300' },
+    intro: 'Job ideas beyond the usual, from traditional roles to unconventional professions like golf caddie, plus flexible and freelance work.',
+    provides: [
+      'Traditional and unconventional professions you may not have heard of',
+      'Flexible jobs and freelance opportunities',
+      'Job description, location and eligibility for each',
+      'Salary information, wherever verified',
+      'Safety information and official application links',
+    ],
+    note: 'Genuine employers never ask you to pay to get hired. Be careful of anyone who does.',
+    accent: { ring: 'hover:border-orange-400/40', icon: 'text-orange-300', chip: 'bg-orange-400/10 border-orange-400/25', glow: 'rgba(251,146,60,0.14)', btn: 'text-orange-300', bar: 'from-orange-400/70' },
   },
 ]
 
-function Card({ icon: Icon, title, text, cta, note, accent }) {
+function Card({ c, onOpen }) {
+  const { icon: Icon, title, text, cta, accent } = c
   const onMove = (e) => {
     const r = e.currentTarget.getBoundingClientRect()
     e.currentTarget.style.setProperty('--x', `${e.clientX - r.left}px`)
     e.currentTarget.style.setProperty('--y', `${e.clientY - r.top}px`)
   }
   return (
-    <a
-      href={telegramLink(PAYLOADS.getStarted)}
-      target="_blank"
-      rel="noopener noreferrer"
+    <button
+      type="button"
+      onClick={onOpen}
       onMouseMove={onMove}
-      className={`group relative flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-surface p-6 transition-[border-color,transform] duration-500 hover:-translate-y-1 sm:p-7 ${accent.ring}`}
+      aria-haspopup="dialog"
+      className={`group relative flex h-full w-full flex-col overflow-hidden rounded-2xl border border-line bg-surface p-6 text-left transition-[border-color,transform] duration-500 hover:-translate-y-1 sm:p-7 ${accent.ring}`}
     >
       <span
         aria-hidden="true"
@@ -61,16 +102,59 @@ function Card({ icon: Icon, title, text, cta, note, accent }) {
       </span>
       <h3 className="relative mt-6 text-xl font-semibold tracking-[-0.02em] text-white">{title}</h3>
       <p className="relative mt-2.5 text-[15px] leading-relaxed text-muted">{text}</p>
-      {note && <p className="relative mt-3 text-xs text-soft/80">{note}</p>}
       <span className={`relative mt-auto inline-flex items-center gap-1.5 pt-7 text-sm font-medium ${accent.btn}`}>
         {cta}
-        <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+        <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" />
       </span>
-    </a>
+    </button>
+  )
+}
+
+function Detail({ c }) {
+  const { icon: Icon, title, intro, provides, note, accent, cta, id } = c
+  return (
+    <div>
+      <div className={`h-1 w-full bg-gradient-to-r ${accent.bar} to-transparent`} />
+      <div className="p-6 sm:p-9">
+        <span className={`flex h-12 w-12 items-center justify-center rounded-xl border ${accent.chip}`}>
+          <Icon className={`h-5 w-5 ${accent.icon}`} strokeWidth={1.75} />
+        </span>
+        <h3 id={`cat-${id}-title`} className="mt-5 pr-10 text-2xl font-semibold tracking-[-0.03em] text-white sm:text-3xl">{title}</h3>
+        <p className="mt-3 text-[15px] leading-relaxed text-soft sm:text-base">{intro}</p>
+
+        <p className="mt-8 text-xs font-medium uppercase tracking-[0.16em] text-muted">What ONEZYRA provides</p>
+        <ul className="mt-4 space-y-3">
+          {provides.map((p) => (
+            <li key={p} className="flex gap-3 text-[15px] leading-snug text-soft">
+              <span className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border ${accent.chip}`}>
+                <Check className={`h-3 w-3 ${accent.icon}`} strokeWidth={3} />
+              </span>
+              {p}
+            </li>
+          ))}
+        </ul>
+
+        {note && (
+          <p className="mt-7 flex gap-3 rounded-2xl border border-amber-300/20 bg-amber-300/[0.05] px-4 py-3.5 text-sm leading-relaxed text-amber-50/90">
+            <TriangleAlert className="mt-0.5 h-4 w-4 shrink-0 text-amber-300" />
+            {note}
+          </p>
+        )}
+
+        <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+          <Button href={telegramLink(PAYLOADS.getStarted)} external variant="violet" size="lg" className="w-full sm:w-auto">
+            {cta} on Telegram <ArrowUpRight className="h-4 w-4" />
+          </Button>
+          <span className="text-center text-xs text-muted sm:text-left">Opens our official Telegram bot</span>
+        </div>
+      </div>
+    </div>
   )
 }
 
 export default function Guides() {
+  const [open, setOpen] = useState(null)
+  const active = CATEGORIES.find((c) => c.id === open)
   return (
     <section id="services" aria-labelledby="services-title" className="relative py-24 sm:py-32">
       <div className="container-x">
@@ -78,16 +162,19 @@ export default function Guides() {
           id="services-title"
           eyebrow="What we offer"
           title="Four ways ONEZYRA opens doors"
-          description="Earning, money, learning and work. One platform to discover them all."
+          description="Earning, money, learning and work. Tap a category to see everything we provide."
         />
         <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {CATEGORIES.map((c, i) => (
-            <Reveal key={c.title} delay={i * 0.06} className="h-full">
-              <Card {...c} />
+            <Reveal key={c.id} delay={i * 0.06} className="h-full">
+              <Card c={c} onOpen={() => setOpen(c.id)} />
             </Reveal>
           ))}
         </div>
       </div>
+      <Modal open={!!active} onClose={() => setOpen(null)} labelledBy={active ? `cat-${active.id}-title` : undefined}>
+        {active && <Detail c={active} />}
+      </Modal>
     </section>
   )
 }
