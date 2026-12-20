@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Coins, Landmark, GraduationCap, BriefcaseBusiness, ArrowRight, ArrowUpRight, Check, Mic, MapPinned, Drama, Flag, Ship, Theater, Tractor, Sparkle } from 'lucide-react'
+import { Coins, Landmark, GraduationCap, BriefcaseBusiness, ArrowRight, ArrowUpRight, Check, Mic, MapPinned, Drama, Flag, Ship, Theater, Tractor, Sparkle, ShoppingBag, Podcast, Scissors } from 'lucide-react'
 import SectionHeading from './ui/SectionHeading'
 import Reveal from './ui/Reveal'
 import Modal from './ui/Modal'
@@ -79,6 +79,9 @@ const CATEGORIES = [
       [Ship, 'Yacht steward'],
       [Theater, 'Stage manager'],
       [Tractor, 'Farm manager'],
+      [ShoppingBag, 'Mystery shopper'],
+      [Podcast, 'Podcast editor'],
+      [Scissors, 'Professional clipper'],
       [Sparkle, '+ 100 more'],
     ],
     provides: [
@@ -152,7 +155,7 @@ function Detail({ c }) {
                 <li
                   key={label}
                   className={`flex flex-col gap-2.5 rounded-xl border p-3 text-[13px] font-medium leading-snug ${
-                    k === examples.length - 1 ? 'border-dashed border-line-strong text-muted' : 'border-line bg-white/[0.03] text-white'
+                    k === examples.length - 1 ? 'col-span-2 border-dashed border-line-strong text-muted' : 'border-line bg-white/[0.03] text-white'
                   }`}
                 >
                   <ExIcon className={`h-4 w-4 ${accent.icon}`} strokeWidth={1.75} />
