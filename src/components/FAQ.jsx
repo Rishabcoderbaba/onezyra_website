@@ -8,15 +8,19 @@ import { TELEGRAM_SUPPORT_URL } from '../config/site'
 const FAQS = [
   {
     q: 'What is ONEZYRA?',
-    a: 'ONEZYRA (also written One Zyra) is a digital platform that brings premium digital resources and exclusive content together in one place. You can unlock individual sections, or get full access to everything available.',
+    a: 'ONEZYRA (also written One Zyra) is an all-in-one digital opportunity platform. It connects people with earning opportunities, financial services, premium courses and unique job opportunities.',
   },
   {
-    q: 'What guides are available on ONEZYRA?',
-    a: 'ONEZYRA has guides on high-paying jobs, jobs and career, easy ways to earn online, and a Safe Loan Guide based on RBI rules. Pick a guide and continue on our official Telegram bot.',
+    q: 'What does ONEZYRA offer?',
+    a: 'Four categories: Easy to Earn Money, Loan Services, Courses & Skills, and Unique Job Opportunities. Pick what interests you and continue on our official Telegram bot.',
   },
   {
-    q: 'Does ONEZYRA give loans?',
-    a: 'No. ONEZYRA does not give loans and is not a lender. Our Safe Loan Guide helps you choose RBI-regulated banks and NBFCs, understand your rights and spot fake loan apps.',
+    q: 'Is ONEZYRA a lender or a recruitment company?',
+    a: 'No. ONEZYRA is a service provider and opportunity discovery platform. We do not provide or approve loans, and we do not hire for other companies. You apply directly with the provider you choose.',
+  },
+  {
+    q: 'Are earnings or loan approvals guaranteed?',
+    a: 'No. Earnings depend on the app or platform and on your own effort, and every loan decision is made by the lender. We will never promise guaranteed income or guaranteed approval.',
   },
   {
     q: 'How can I access premium sections?',

@@ -5,8 +5,8 @@ import { telegramLink } from '../lib/telegram'
 
 const LINKS = [
   { label: 'Home', href: '#top' },
+  { label: 'Services', href: '#services' },
   { label: 'Offerings', href: '#offerings' },
-  { label: 'Guides', href: '#guides' },
   { label: 'About', href: '#about' },
   { label: 'FAQ', href: '#faq' },
 ]
@@ -20,7 +20,7 @@ export default function Footer() {
         <div className="flex flex-col gap-10 md:flex-row md:items-start md:justify-between">
           <div className="max-w-xs">
             <Logo />
-            <p className="mt-4 text-sm leading-relaxed text-muted">ONEZYRA (One Zyra) · Unlock Your Potential.</p>
+            <p className="mt-4 text-sm leading-relaxed text-muted">ONEZYRA (One Zyra) · One Platform. Endless Opportunities.</p>
           </div>
 
           <nav aria-label="Footer" className="flex flex-col gap-10 sm:flex-row sm:gap-16">
@@ -51,7 +51,7 @@ export default function Footer() {
         </div>
 
         <div className="mt-14 flex flex-col gap-3 border-t border-line pt-6 text-xs text-muted sm:flex-row sm:items-center sm:justify-between">
-          <p>© 2026 ONEZYRA. All rights reserved.</p>
+          <p>© 2026 ONEZYRA. All rights reserved. ONEZYRA is a service provider and opportunity discovery platform, not a direct lender or recruitment company. Earnings and loan approvals are never guaranteed.</p>
           <a href="#top" className="transition-colors hover:text-white">Back to top ↑</a>
         </div>
       </div>

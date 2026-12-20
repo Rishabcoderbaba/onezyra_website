@@ -76,7 +76,7 @@ export default function Hero() {
           <motion.div {...fade(0.02)}>
             <span className="inline-flex items-center gap-2 rounded-full border border-violet-400/25 bg-violet-500/[0.08] py-1.5 pl-2 pr-3.5 text-xs font-medium text-violet-100 backdrop-blur">
               <span className="rounded-full bg-violet-500 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.08em] text-white">New</span>
-              Early access · Just launched
+              One Platform. Endless Opportunities.
             </span>
           </motion.div>
 
@@ -84,12 +84,12 @@ export default function Hero() {
             {...fade(0.1)}
             className="mt-7 max-w-3xl text-[2.6rem] font-semibold leading-[1.04] tracking-[-0.045em] sm:text-6xl md:text-7xl lg:text-[4.3rem] xl:text-[4.8rem]"
           >
-            <span className="block text-white">Everything<br />You Need.</span>
-            <span className="text-gradient block pb-1">One Platform.</span>
+            <span className="block text-white">Unlock Your<br />Potential with</span>
+            <span className="text-gradient block pb-1">ONEZYRA.</span>
           </motion.h1>
 
           <motion.p {...fade(0.22)} className="mt-6 max-w-lg text-base leading-relaxed text-muted sm:text-lg">
-            Explore premium digital resources, unlock exclusive content and access powerful tools with ONEZYRA.
+            An all-in-one digital opportunity platform for earning, financial services, premium courses and unique jobs.
           </motion.p>
 
           <motion.div {...fade(0.34)} className="mt-10 flex w-full flex-col items-center gap-3 sm:w-auto sm:flex-row">

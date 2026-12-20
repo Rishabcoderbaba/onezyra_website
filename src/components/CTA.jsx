@@ -18,10 +18,10 @@ export default function CTA() {
                 <Send className="h-5 w-5 text-violet-200" />
               </span>
               <h2 id="cta-title" className="mx-auto mt-6 max-w-xl text-3xl font-semibold tracking-[-0.035em] text-white sm:text-5xl sm:leading-[1.05]">
-                Ready to <span className="text-gradient">unlock</span> more?
+                Contact &amp; <span className="text-gradient">support</span>
               </h2>
               <p className="mx-auto mt-4 max-w-md text-[15px] text-muted sm:text-base">
-                Open our official Telegram bot and pick the option that fits you.
+                Questions about ONEZYRA or any of our services? Message us on our official Telegram bot.
               </p>
               <div className="mt-9 flex justify-center">
                 <Button href={telegramLink(PAYLOADS.getStarted)} external variant="violet" size="lg">
