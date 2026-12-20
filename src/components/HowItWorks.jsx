@@ -1,54 +1,53 @@
-import { motion } from 'framer-motion'
-import { Compass, MousePointerClick, Send } from 'lucide-react'
+import { ArrowDown, Search, MousePointerClick, Link2, TrendingUp } from 'lucide-react'
 import SectionHeading from './ui/SectionHeading'
-import Reveal, { ease } from './ui/Reveal'
+import Reveal from './ui/Reveal'
 
 const STEPS = [
-  { n: '01', icon: Compass, title: 'Explore', text: 'Browse available offerings on ONEZYRA.' },
-  { n: '02', icon: MousePointerClick, title: 'Apply', text: 'Select your preferred option and click Apply Now.' },
-  { n: '03', icon: Send, title: 'Access', text: 'You will be redirected to our official Telegram bot to continue the process.' },
+  { icon: Search, title: 'Explore', text: 'Discover opportunities across our four categories.' },
+  { icon: MousePointerClick, title: 'Choose', text: 'Select the opportunity that matches your goals.' },
+  { icon: Link2, title: 'Connect', text: 'Access the relevant resource or service provider.' },
+  { icon: TrendingUp, title: 'Grow', text: 'Take the next step towards your personal and professional goals.', last: true },
 ]
 
 export default function HowItWorks() {
   return (
     <section id="how-it-works" aria-labelledby="how-title" className="relative border-y border-line bg-surface/40 py-24 sm:py-32">
-      <div className="container-x">
+      <div className="container-x grid items-center gap-14 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
         <SectionHeading
           id="how-title"
+          align="left"
           eyebrow="How it works"
-          title="Three steps. That's it."
-          description="No accounts, no forms. Pick what you want and continue on Telegram."
+          title="Four steps to your next opportunity"
+          description="Simple from start to finish. Explore, choose, connect and grow."
         />
 
-        <div className="relative mt-16">
-          {/* connector line (desktop) */}
-          <div aria-hidden="true" className="absolute left-[16.66%] right-[16.66%] top-7 hidden h-px bg-line md:block">
-            <motion.div
-              className="h-full origin-left bg-gradient-to-r from-violet-500/0 via-violet-400 to-violet-500/0"
-              initial={{ scaleX: 0 }}
-              whileInView={{ scaleX: 1 }}
-              viewport={{ once: true, margin: '-120px' }}
-              transition={{ duration: 1.4, ease, delay: 0.2 }}
-            />
-          </div>
-          {/* connector line (mobile) */}
-          <div aria-hidden="true" className="absolute bottom-10 left-7 top-10 w-px bg-line md:hidden" />
-
-          <ol className="relative grid gap-10 md:grid-cols-3 md:gap-8">
-            {STEPS.map(({ n, icon: Icon, title, text }, i) => (
-              <Reveal as="li" key={n} delay={0.15 + i * 0.15} className="group flex gap-5 md:flex-col md:items-center md:text-center">
-                <div className="relative z-10 flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-line-strong bg-ink shadow-[0_0_0_6px_var(--color-ink)] transition-colors duration-500 group-hover:border-violet-400/50">
-                  <Icon className="h-5 w-5 text-violet-200" strokeWidth={1.75} />
-                </div>
-                <div className="pt-1 md:pt-6">
-                  <span className="font-mono text-xs tracking-wider text-violet-300/80">{n}</span>
-                  <h3 className="mt-1.5 text-xl font-semibold tracking-[-0.02em] text-white">{title}</h3>
-                  <p className="mt-2 max-w-xs text-[15px] leading-relaxed text-muted md:mx-auto">{text}</p>
-                </div>
-              </Reveal>
+        <Reveal>
+          <ol className="relative rounded-[2rem] border border-line-strong bg-[#141416] p-6 shadow-[0_30px_100px_-40px_rgba(124,58,237,0.45)] sm:p-9">
+            <div aria-hidden="true" className="hairline-top absolute inset-x-14 top-0 h-px" />
+            {STEPS.map(({ icon: Icon, title, text, last }, i) => (
+              <li key={title}>
+                <Reveal delay={0.1 + i * 0.12} className="flex items-center gap-5 sm:gap-6">
+                  <span
+                    className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl sm:h-16 sm:w-16 ${
+                      last ? 'bg-black shadow-[0_0_0_1px_rgba(255,255,255,0.06)]' : 'bg-white/[0.05]'
+                    }`}
+                  >
+                    <Icon className={`h-6 w-6 ${last ? 'text-emerald-400' : 'text-white'}`} strokeWidth={2} />
+                  </span>
+                  <span>
+                    <span className="block text-lg font-semibold tracking-[-0.02em] text-white sm:text-xl">{title}</span>
+                    <span className="mt-1 block text-[15px] leading-snug text-soft sm:text-base">{text}</span>
+                  </span>
+                </Reveal>
+                {!last && (
+                  <span aria-hidden="true" className="flex w-14 justify-center py-3 sm:w-16">
+                    <ArrowDown className="h-4 w-4 text-muted" />
+                  </span>
+                )}
+              </li>
             ))}
           </ol>
-        </div>
+        </Reveal>
       </div>
     </section>
   )

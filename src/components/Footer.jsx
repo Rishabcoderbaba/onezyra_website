@@ -6,7 +6,7 @@ import { telegramLink } from '../lib/telegram'
 const LINKS = [
   { label: 'Home', href: '#top' },
   { label: 'Services', href: '#services' },
-  { label: 'Offerings', href: '#offerings' },
+  { label: 'How it works', href: '#how-it-works' },
   { label: 'About', href: '#about' },
   { label: 'FAQ', href: '#faq' },
 ]

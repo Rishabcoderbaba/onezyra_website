@@ -93,8 +93,8 @@ export default function Hero() {
           </motion.p>
 
           <motion.div {...fade(0.34)} className="mt-10 flex w-full flex-col items-center gap-3 sm:w-auto sm:flex-row">
-            <Button href="#offerings" variant="ghost" size="lg" className="w-full sm:w-auto">
-              Explore Offerings
+            <Button href="#services" variant="ghost" size="lg" className="w-full sm:w-auto">
+              Explore Services
               <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" />
             </Button>
             <Button href={telegramLink(PAYLOADS.getStarted)} external variant="violet" size="lg" className="w-full sm:w-auto">

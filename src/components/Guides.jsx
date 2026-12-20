@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Coins, Landmark, GraduationCap, BriefcaseBusiness, ArrowRight, ArrowUpRight, Check, TriangleAlert } from 'lucide-react'
+import { Coins, Landmark, GraduationCap, BriefcaseBusiness, ArrowRight, ArrowUpRight, Check } from 'lucide-react'
 import SectionHeading from './ui/SectionHeading'
 import Reveal from './ui/Reveal'
 import Modal from './ui/Modal'
@@ -23,7 +23,6 @@ const CATEGORIES = [
       'The risks to know before you sign up',
       'Official links only, so you land on the real app',
     ],
-    note: 'Earnings are never guaranteed. Never pay a fee to "unlock" earnings on any app.',
     accent: { ring: 'hover:border-emerald-400/40', icon: 'text-emerald-300', chip: 'bg-emerald-400/10 border-emerald-400/25', glow: 'rgba(52,211,153,0.14)', btn: 'text-emerald-300', bar: 'from-emerald-400/70' },
   },
   {
@@ -40,7 +39,6 @@ const CATEGORIES = [
       'Official application links to the provider itself',
       'Our Safe Loan Guide: RBI rules, your rights and how to spot fake loan apps',
     ],
-    note: 'ONEZYRA does not provide or approve loans. Every decision is made by the lender. Borrow only from RBI-regulated banks and NBFCs.',
     accent: { ring: 'hover:border-sky-400/40', icon: 'text-sky-300', chip: 'bg-sky-400/10 border-sky-400/25', glow: 'rgba(56,189,248,0.14)', btn: 'text-sky-300', bar: 'from-sky-400/70' },
   },
   {
@@ -72,7 +70,6 @@ const CATEGORIES = [
       'Salary information, wherever verified',
       'Safety information and official application links',
     ],
-    note: 'Genuine employers never ask you to pay to get hired. Be careful of anyone who does.',
     accent: { ring: 'hover:border-orange-400/40', icon: 'text-orange-300', chip: 'bg-orange-400/10 border-orange-400/25', glow: 'rgba(251,146,60,0.14)', btn: 'text-orange-300', bar: 'from-orange-400/70' },
   },
 ]
@@ -111,7 +108,7 @@ function Card({ c, onOpen }) {
 }
 
 function Detail({ c }) {
-  const { icon: Icon, title, intro, provides, note, accent, cta, id } = c
+  const { icon: Icon, title, intro, provides, accent, cta, id } = c
   return (
     <div>
       <div className={`h-1 w-full bg-gradient-to-r ${accent.bar} to-transparent`} />
@@ -134,12 +131,6 @@ function Detail({ c }) {
           ))}
         </ul>
 
-        {note && (
-          <p className="mt-7 flex gap-3 rounded-2xl border border-amber-300/20 bg-amber-300/[0.05] px-4 py-3.5 text-sm leading-relaxed text-amber-50/90">
-            <TriangleAlert className="mt-0.5 h-4 w-4 shrink-0 text-amber-300" />
-            {note}
-          </p>
-        )}
 
         <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
           <Button href={telegramLink(PAYLOADS.getStarted)} external variant="violet" size="lg" className="w-full sm:w-auto">

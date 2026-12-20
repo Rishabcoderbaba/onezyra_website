@@ -42,7 +42,6 @@ export const TELEGRAM_SUBSCRIBERS = '2,700+'
 export const NAV_LINKS = [
   { label: 'About', href: '#about' },
   { label: 'Services', href: '#services' },
-  { label: 'Offerings', href: '#offerings' },
   { label: 'How it works', href: '#how-it-works' },
   { label: 'FAQ', href: '#faq' },
 ]

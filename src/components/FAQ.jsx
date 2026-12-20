@@ -24,11 +24,11 @@ const FAQS = [
   },
   {
     q: 'How can I access premium sections?',
-    a: "Choose the Individual Section option and click Apply Now. You'll be redirected to our official Telegram bot, which guides you through the rest of the process.",
+    a: "Tap the category you are interested in, then continue on our official Telegram bot, which guides you through the rest of the process.",
   },
   {
     q: 'How does full access work?',
-    a: 'Full Access unlocks all available sections in one complete option. Click Apply Now on the Full Access card and continue in our official Telegram bot.',
+    a: 'Full Access unlocks all available sections in one complete option. Ask for Full Access on our official Telegram bot to continue.',
   },
   {
     q: 'Where will I receive my purchased resources?',
