@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Layers, Users, Sparkles, ShieldCheck, Info, Plus } from 'lucide-react'
+import { Layers, Users, Sparkles, ShieldCheck, Plus } from 'lucide-react'
 import { AnimatePresence, motion } from 'framer-motion'
 import Reveal from './ui/Reveal'
 
@@ -115,13 +115,6 @@ export default function About() {
           ))}
         </div>
 
-        <Reveal delay={0.2}>
-          <p className="mt-6 flex items-start gap-3 rounded-2xl border border-violet-400/20 bg-violet-500/[0.06] px-5 py-4 text-sm leading-relaxed text-soft">
-            <Info className="mt-0.5 h-4 w-4 shrink-0 text-violet-300" />
-            ONEZYRA is a service provider and opportunity discovery platform. We are not a direct lender or a
-            recruitment company.
-          </p>
-        </Reveal>
       </div>
     </section>
   )
