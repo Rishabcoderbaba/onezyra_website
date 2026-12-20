@@ -62,6 +62,9 @@ export default function Footer() {
           ONEZYRA
         </p>
       </div>
+      <p className="relative border-t border-line py-5 text-center text-xs text-muted">
+        Developed by <span className="font-medium text-soft">Rishab Shukla</span>
+      </p>
     </footer>
   )
 }
