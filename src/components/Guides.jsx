@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Coins, Landmark, GraduationCap, BriefcaseBusiness, ArrowRight, ArrowUpRight, Check, Mic, MapPinned, Drama, Flag, Ship, Theater, Tractor, Sparkle, ShoppingBag, Podcast, Scissors } from 'lucide-react'
+import { Coins, Landmark, GraduationCap, BriefcaseBusiness, ArrowRight, ArrowUpRight, Check, Mic, MapPinned, Drama, Flag, Ship, Theater, Tractor, Sparkle, ShoppingBag, Podcast, Scissors, Sparkles, Store, ShoppingCart, Orbit, Globe, Megaphone, Camera, Building2, Handshake, Bot, Hash, BookOpen } from 'lucide-react'
 import SectionHeading from './ui/SectionHeading'
 import Reveal from './ui/Reveal'
 import Modal from './ui/Modal'
@@ -49,14 +49,32 @@ const CATEGORIES = [
     id: 'courses',
     icon: GraduationCap,
     title: 'Courses & Skills',
-    text: 'Premium digital courses on practical skills, from AI for Business and Excel to salary negotiation.',
+    text: 'Learn a skill. Earn a better future. 25+ practical courses, from AI and Meta Ads to starting a business under ₹10,000.',
     cta: 'Start Learning',
-    intro: 'Premium digital courses that teach practical skills you can use at work, in business and in life.',
+    ctaLong: 'See all courses on Telegram',
+    headline: 'Learn a skill. Earn a better future.',
+    intro: 'Practical, beginner-friendly courses you can use from day one: at work, in your own business or for your personal growth.',
+    badges: ['25+ courses', 'Beginner-friendly', 'Practical skills'],
+    examplesTitle: 'Some of our courses',
+    examples: [
+      [Sparkles, 'AI for Everyday'],
+      [Store, 'Start a Business under ₹10,000'],
+      [ShoppingCart, 'Amazon & Flipkart Masterclass'],
+      [Orbit, 'Kundli Reading'],
+      [Globe, 'Build a Website using AI'],
+      [Megaphone, 'Meta Ads for Business'],
+      [Camera, 'Insta Growth'],
+      [Building2, 'Real Estate Agent'],
+      [Handshake, 'Interview Questions & Salary Negotiation'],
+      [Bot, 'Building AI Agents'],
+      [Hash, 'Numerology for Beginners'],
+      [BookOpen, '& many more'],
+    ],
     provides: [
-      'Courses such as AI for Business, Excel, Numerology, Salary Negotiation and Professional Performance',
-      'A clear description and syllabus for every course',
-      'Duration and learning format, so you can plan your time',
-      'Simple enrollment through our official Telegram bot',
+      ['What you learn:', 'a clear syllabus for every course'],
+      ['How long it takes:', 'duration and format, so you can plan your time'],
+      ['Who it is for:', 'students, professionals, homemakers and business owners'],
+      ['How to join:', 'simple enrollment through our official Telegram bot'],
     ],
     accent: { ring: 'hover:border-violet-400/40', icon: 'text-violet-300', chip: 'bg-violet-400/10 border-violet-400/25', glow: 'rgba(167,139,250,0.16)', btn: 'text-violet-300', bar: 'from-violet-400/70' },
   },
@@ -71,6 +89,7 @@ const CATEGORIES = [
     intro: 'Why stick to the usual 9-to-5? We have collected 100+ unique job profiles, from remote gigs to once-in-a-lifetime roles.',
     badges: ['100+ job profiles', 'Remote & on-site', 'Beyond the 9-to-5'],
     examplesTitle: 'A few of the profiles inside',
+    moreWide: true,
     examples: [
       [Mic, 'Hindi voice actor for AI'],
       [MapPinned, 'Local guide for foreigners'],
@@ -128,7 +147,7 @@ function Card({ c, onOpen }) {
 }
 
 function Detail({ c }) {
-  const { icon: Icon, title, headline, intro, badges, examples, examplesTitle, provides, story, accent, cta, ctaLong, id } = c
+  const { icon: Icon, title, headline, intro, badges, examples, examplesTitle, moreWide, provides, story, accent, cta, ctaLong, id } = c
   return (
     <div>
       <div className={`h-1 w-full bg-gradient-to-r ${accent.bar} to-transparent`} />
@@ -155,7 +174,7 @@ function Detail({ c }) {
                 <li
                   key={label}
                   className={`flex flex-col gap-2.5 rounded-xl border p-3 text-[13px] font-medium leading-snug ${
-                    k === examples.length - 1 ? 'col-span-2 border-dashed border-line-strong text-muted' : 'border-line bg-white/[0.03] text-white'
+                    k === examples.length - 1 ? `${moreWide ? 'col-span-2 ' : ''}border-dashed border-line-strong text-muted` : 'border-line bg-white/[0.03] text-white'
                   }`}
                 >
                   <ExIcon className={`h-4 w-4 ${accent.icon}`} strokeWidth={1.75} />
@@ -166,7 +185,7 @@ function Detail({ c }) {
           </>
         )}
 
-        <p className="mt-8 text-xs font-medium uppercase tracking-[0.16em] text-muted">{examples ? 'For every job, you get' : badges ? "Inside, you'll find" : 'What ONEZYRA provides'}</p>
+        <p className="mt-8 text-xs font-medium uppercase tracking-[0.16em] text-muted">{examples ? (id === 'jobs' ? 'For every job, you get' : 'For every course, you get') : badges ? "Inside, you'll find" : 'What ONEZYRA provides'}</p>
         <ul className="mt-4 space-y-3">
           {provides.map((p) => (
             <li key={Array.isArray(p) ? p[0] : p} className="flex gap-3 text-[15px] leading-snug text-soft">
