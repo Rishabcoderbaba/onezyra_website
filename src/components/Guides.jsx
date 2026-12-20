@@ -13,16 +13,20 @@ const CATEGORIES = [
     id: 'earn',
     icon: Coins,
     title: 'Easy to Earn Money',
-    text: 'Discover earning apps, games, reward-based platforms and other ways to build an additional income.',
+    text: 'Turn your free time into extra income. 35+ handpicked apps that pay you for reviews, games and simple tasks, with zero investment.',
     cta: 'Explore & Earn',
-    intro: 'A curated guide to apps and platforms where you can earn an additional income from your phone or laptop.',
+    ctaLong: 'Get the 35+ app list on Telegram',
+    headline: 'Your phone can earn for you.',
+    intro: "We've tested and listed 35+ apps where everyday people earn extra income from home. No experience and no investment needed.",
+    badges: ['Zero investment', 'No gambling apps', 'Tried by us first'],
     provides: [
-      'Earning apps, games and reward-based platforms, in one list',
-      'How each one pays you, and what you need to start',
-      'Eligibility and step-by-step instructions to get started',
-      'The risks to know before you sign up',
-      'Official links only, so you land on the real app',
+      ['Get paid for your opinion:', 'apps that reward you for reviews and surveys'],
+      ['Play and earn:', 'free games that give real rewards for your time'],
+      ['Simple app tasks:', 'install, try and complete tasks for cash rewards'],
+      'How each app pays you: UPI, Paytm, bank or gift cards',
+      'Step-by-step guides to start in minutes',
     ],
+    story: "We earned with these apps ourselves. Now we're sharing them publicly, so you can do the same, without spending a single rupee to start.",
     accent: { ring: 'hover:border-emerald-400/40', icon: 'text-emerald-300', chip: 'bg-emerald-400/10 border-emerald-400/25', glow: 'rgba(52,211,153,0.14)', btn: 'text-emerald-300', bar: 'from-emerald-400/70' },
   },
   {
@@ -108,7 +112,7 @@ function Card({ c, onOpen }) {
 }
 
 function Detail({ c }) {
-  const { icon: Icon, title, intro, provides, accent, cta, id } = c
+  const { icon: Icon, title, headline, intro, badges, provides, story, accent, cta, ctaLong, id } = c
   return (
     <div>
       <div className={`h-1 w-full bg-gradient-to-r ${accent.bar} to-transparent`} />
@@ -116,25 +120,46 @@ function Detail({ c }) {
         <span className={`flex h-12 w-12 items-center justify-center rounded-xl border ${accent.chip}`}>
           <Icon className={`h-5 w-5 ${accent.icon}`} strokeWidth={1.75} />
         </span>
-        <h3 id={`cat-${id}-title`} className="mt-5 pr-10 text-2xl font-semibold tracking-[-0.03em] text-white sm:text-3xl">{title}</h3>
+        <p className={`mt-5 text-xs font-medium uppercase tracking-[0.16em] ${accent.icon}`}>{title}</p>
+        <h3 id={`cat-${id}-title`} className="mt-2 pr-10 text-2xl font-semibold tracking-[-0.03em] text-white sm:text-3xl">{headline || title}</h3>
         <p className="mt-3 text-[15px] leading-relaxed text-soft sm:text-base">{intro}</p>
+        {badges && (
+          <div className="mt-5 flex flex-wrap gap-2">
+            {badges.map((b) => (
+              <span key={b} className={`rounded-full border px-3 py-1 text-xs font-medium text-white ${accent.chip}`}>{b}</span>
+            ))}
+          </div>
+        )}
 
-        <p className="mt-8 text-xs font-medium uppercase tracking-[0.16em] text-muted">What ONEZYRA provides</p>
+        <p className="mt-8 text-xs font-medium uppercase tracking-[0.16em] text-muted">{badges ? "Inside, you'll find" : 'What ONEZYRA provides'}</p>
         <ul className="mt-4 space-y-3">
           {provides.map((p) => (
-            <li key={p} className="flex gap-3 text-[15px] leading-snug text-soft">
+            <li key={Array.isArray(p) ? p[0] : p} className="flex gap-3 text-[15px] leading-snug text-soft">
               <span className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border ${accent.chip}`}>
                 <Check className={`h-3 w-3 ${accent.icon}`} strokeWidth={3} />
               </span>
-              {p}
+              {Array.isArray(p) ? (
+                <span>
+                  <strong className="font-semibold text-white">{p[0]}</strong> {p[1]}
+                </span>
+              ) : (
+                p
+              )}
             </li>
           ))}
         </ul>
 
+        {story && (
+          <blockquote className="mt-7 rounded-2xl border border-line bg-white/[0.03] px-5 py-4 text-[15px] leading-relaxed text-soft">
+            <span className="mb-1 block text-xs font-medium uppercase tracking-[0.16em] text-muted">Why we do this</span>
+            {story}
+          </blockquote>
+        )}
+
 
         <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
           <Button href={telegramLink(PAYLOADS.getStarted)} external variant="violet" size="lg" className="w-full sm:w-auto">
-            {cta} on Telegram <ArrowUpRight className="h-4 w-4" />
+            {ctaLong || `${cta} on Telegram`} <ArrowUpRight className="h-4 w-4" />
           </Button>
           <span className="text-center text-xs text-muted sm:text-left">Opens our official Telegram bot</span>
         </div>
