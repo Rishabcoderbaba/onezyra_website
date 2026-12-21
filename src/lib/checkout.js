@@ -1,5 +1,6 @@
 // Razorpay Checkout: create the order on our server, open Razorpay, then verify.
 import { productName } from '../config/site'
+import { url as supabaseUrl, anonKey } from './supabase'
 
 let scriptPromise
 function loadRazorpay() {
@@ -17,10 +18,11 @@ function loadRazorpay() {
   return scriptPromise
 }
 
-async function api(path, token, body) {
-  const res = await fetch(path, {
+// Payments run in the Supabase Edge Function "payments" (supabase/functions/payments).
+async function api(route, token, body) {
+  const res = await fetch(`${supabaseUrl}/functions/v1/payments/${route}`, {
     method: 'POST',
-    headers: { 'content-type': 'application/json', authorization: `Bearer ${token}` },
+    headers: { 'content-type': 'application/json', authorization: `Bearer ${token}`, apikey: anonKey },
     body: JSON.stringify(body),
   })
   const data = await res.json().catch(() => ({}))
@@ -33,7 +35,7 @@ export class CheckoutCancelled extends Error {}
 /** Resolves with the unlocked product id once the payment is verified. */
 export async function checkout({ productId, session, profile }) {
   const token = session.access_token
-  const [order] = await Promise.all([api('/api/create-order', token, { productId }), loadRazorpay()])
+  const [order] = await Promise.all([api('create-order', token, { productId }), loadRazorpay()])
 
   return new Promise((resolve, reject) => {
     const rzp = new window.Razorpay({
@@ -53,7 +55,7 @@ export async function checkout({ productId, session, profile }) {
       modal: { ondismiss: () => reject(new CheckoutCancelled('Payment cancelled')) },
       handler: async (resp) => {
         try {
-          await api('/api/verify-payment', token, resp)
+          await api('verify', token, resp)
           resolve(productId)
         } catch (e) {
           // The webhook still unlocks it if the payment went through.

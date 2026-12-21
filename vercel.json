@@ -67,20 +67,11 @@
           "value": "application/manifest+json"
         }
       ]
-    },
-    {
-      "source": "/api/(.*)",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "no-store"
-        }
-      ]
     }
   ],
   "rewrites": [
     {
-      "source": "/((?!api/|assets/|media/|icons/).*)",
+      "source": "/((?!assets/|media/|icons/).*)",
       "destination": "/app.html"
     }
   ]

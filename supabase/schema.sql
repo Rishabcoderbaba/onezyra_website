@@ -125,3 +125,11 @@ on conflict (id) do nothing;
 drop policy if exists "buyers read files" on storage.objects;
 create policy "buyers read files" on storage.objects for select
   using (bucket_id = 'content' and public.has_access((storage.foldername(name))[1]));
+
+-- ── Tighten function access ──────────────────────────────────────
+revoke execute on function public.handle_new_user() from public, anon, authenticated;
+-- Access helpers only for signed-in users (they only ever answer about the caller).
+revoke execute on function public.has_access(text) from public, anon;
+revoke execute on function public.section_telegram_link(text) from public, anon;
+grant execute on function public.has_access(text) to authenticated;
+grant execute on function public.section_telegram_link(text) to authenticated;

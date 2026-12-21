@@ -70,28 +70,22 @@ The site can be installed as an app on Android, iPhone and desktop:
 
 ## Accounts, payments and member area
 
-Stack: **Supabase** (login + database + private files) and **Razorpay** (payments). Prices: each section ₹149, All Access ₹399, set in `supabase/schema.sql` (the server reads them from the database; `src/config/site.js` is only for display).
+Stack: **Supabase** (login, database, private files and the `payments` Edge Function) and **Razorpay** (payments). Prices: each section ₹149, All Access ₹399, set in the `products` table (`supabase/schema.sql`). The server reads them from there; `src/config/site.js` is only for display.
+
+- The Supabase project URL and publishable key are in `src/lib/supabase.js`. They are public by design; row level security protects the data.
+- Payments run in `supabase/functions/payments` (deployed as the Edge Function `payments`):
+  - `POST /functions/v1/payments/create-order` creates a Razorpay order. The price always comes from the database.
+  - `POST /functions/v1/payments/verify` checks Razorpay's signature, then unlocks the section.
+  - `POST /functions/v1/payments/webhook` is Razorpay's webhook. It unlocks even if the buyer closed the page.
 
 ### One-time setup
-1. **Supabase → SQL Editor**: paste and run `supabase/schema.sql`.
-2. **Supabase → Authentication → URL Configuration**: Site URL `https://www.onezyra.in`, and add `https://www.onezyra.in/**` and your Vercel preview URL to Redirect URLs.
-3. **Vercel → Project → Settings → Environment Variables** (Production + Preview). See `.env.example`:
-   - `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` (public)
-   - `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` (secret)
-   - `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET` (secret; use `rzp_test_…` keys first)
-   - `RAZORPAY_WEBHOOK_SECRET` (secret)
-4. **Razorpay → Webhooks**: URL `https://www.onezyra.in/api/razorpay-webhook`, events `payment.captured` and `order.paid`, and the same secret as `RAZORPAY_WEBHOOK_SECRET`.
-5. Redeploy on Vercel.
-6. Fill in `BUSINESS` in `src/config/site.js` (email, phone, address). Razorpay checks the Contact, Terms, Privacy and Refund pages.
+1. **Supabase → Edge Functions → Secrets**: add `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET` and `RAZORPAY_WEBHOOK_SECRET`.
+2. **Supabase → Authentication → URL Configuration**: Site URL `https://www.onezyra.in`, and add `https://www.onezyra.in/**` to Redirect URLs.
+3. **Supabase → Authentication → Sign In / Providers → Email**: turn off "Confirm email", or add your own SMTP. Supabase's built-in email only sends to project team members.
+4. **Razorpay → Webhooks**: URL `https://zcfgqovrbspbokgkgfkl.supabase.co/functions/v1/payments/webhook`, events `payment.captured` and `order.paid`, and the same secret as `RAZORPAY_WEBHOOK_SECRET`.
+5. Fill in `BUSINESS` in `src/config/site.js` (email, phone, address) for Razorpay KYC.
 
 ### Adding content for buyers
 - **Supabase → Table Editor → content**: one row per item (`section_id` = earn / loan / courses / jobs; `kind` = link, text or file).
 - Files: **Storage → content** bucket, inside a folder named after the section (e.g. `loan/safe-loan-guide.pdf`), then a `file` row with that `file_path`.
 - Private Telegram group per section: **Table Editor → products → telegram_link**.
-
-### API (Vercel functions in `/api`)
-- `POST /api/create-order` creates a Razorpay order. The price always comes from the database.
-- `POST /api/verify-payment` checks Razorpay's signature, then unlocks the section.
-- `POST /api/razorpay-webhook` unlocks even if the buyer closed the page. It is safe to call twice.
-
-Until the Supabase variables are set, the site works as before and the Unlock buttons open Telegram.

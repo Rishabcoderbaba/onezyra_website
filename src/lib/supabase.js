@@ -1,7 +1,13 @@
-const url = import.meta.env.VITE_SUPABASE_URL
-const anonKey = import.meta.env.VITE_SUPABASE_ANON_KEY
+// Public project settings. The URL and the publishable (anon) key are meant to be
+// public: what each user can read is enforced by row level security in the database.
+// Env vars override them (e.g. for local testing).
+const PROJECT_URL = 'https://zcfgqovrbspbokgkgfkl.supabase.co'
+const PUBLISHABLE_KEY = 'sb_publishable_HZbNh7I35f71naNrfm5JoQ_iXP4lUAe'
 
-/** True once VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY are set (in Vercel → Settings → Environment Variables). */
+export const url = import.meta.env.VITE_SUPABASE_URL || PROJECT_URL
+export const anonKey = import.meta.env.VITE_SUPABASE_ANON_KEY || (PUBLISHABLE_KEY.startsWith('__') ? '' : PUBLISHABLE_KEY)
+
+/** True once the Supabase URL and publishable key are known. */
 export const backendReady = Boolean(url && anonKey)
 
 let client = null
