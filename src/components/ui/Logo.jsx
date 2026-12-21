@@ -17,7 +17,7 @@ export function LogoMark({ className = 'h-7 w-7' }) {
 
 export default function Logo({ className = '' }) {
   return (
-    <a href="#top" className={`inline-flex items-center gap-2.5 ${className}`} aria-label="ONEZYRA home">
+    <a href="/#top" className={`inline-flex items-center gap-2.5 ${className}`} aria-label="ONEZYRA home">
       <LogoMark />
       <span className="text-[15px] font-semibold tracking-[0.14em] text-white">ONEZYRA</span>
     </a>

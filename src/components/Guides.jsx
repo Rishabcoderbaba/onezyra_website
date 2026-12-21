@@ -30,48 +30,6 @@ const CATEGORIES = [
     accent: { ring: 'hover:border-emerald-400/40', icon: 'text-emerald-300', chip: 'bg-emerald-400/10 border-emerald-400/25', glow: 'rgba(52,211,153,0.14)', btn: 'text-emerald-300', bar: 'from-emerald-400/70' },
   },
   {
-    id: 'loan',
-    icon: Landmark,
-    title: 'Loan Services',
-    text: 'Borrow smart. Borrow safe. Easy-apply loan apps and one simple form that connects you with multiple lenders.',
-    cta: 'Explore Loan Options',
-    ctaLong: 'Find your loan on Telegram',
-    headline: 'The right loan, from the right place.',
-    intro: 'Easy-apply loan apps and lenders in one place. Compare the real cost, then apply directly on their official link.',
-    badges: ['One form, many lenders', 'Compare before you apply', 'Safe Loan Guide included'],
-    examplesTitle: 'Loan options you can explore',
-    moreWide: true,
-    examples: [
-      [CreditCard, 'Personal loans'],
-      [Smartphone, 'Instant app loans'],
-      [GraduationCap, 'Student loans'],
-      [Store, 'Small business loans'],
-      [Coins, 'Gold loans'],
-      [Wallet, 'Salary advance'],
-      [Sparkle, '+ more options'],
-    ],
-    highlight: {
-      icon: PhoneCall,
-      title: 'Skip the search. Let lenders come to you.',
-      text: 'Fill one simple form through our partner link. With your consent, your details reach multiple loan providers, and the ones that match your profile call you with offers. No more going from app to app.',
-    },
-    provides: [
-      ['Loan details:', 'amount, interest rate, APR, tenure and fees'],
-      ['Who can apply:', 'eligibility and documents needed'],
-      ['Where to apply:', "the lender's official link"],
-    ],
-    guide: {
-      title: 'Inside our Safe Loan Guide',
-      items: [
-        'How to check if a lender is RBI-regulated',
-        'How to read the Key Fact Statement and real APR',
-        'How to spot a fake loan app in 30 seconds',
-        'Your rights, and where to complain',
-      ],
-    },
-    accent: { ring: 'hover:border-sky-400/40', icon: 'text-sky-300', chip: 'bg-sky-400/10 border-sky-400/25', glow: 'rgba(56,189,248,0.14)', btn: 'text-sky-300', bar: 'from-sky-400/70' },
-  },
-  {
     id: 'courses',
     icon: GraduationCap,
     title: 'Courses & Skills',
@@ -107,14 +65,14 @@ const CATEGORIES = [
   {
     id: 'jobs',
     icon: BriefcaseBusiness,
-    title: 'Unique Job Opportunities',
-    text: 'Jobs you never knew existed. 100+ unique job profiles, from AI voice actor to yacht steward, beyond the usual 9-to-5.',
-    cta: 'Explore Jobs',
-    ctaLong: 'See all 100+ jobs on Telegram',
-    headline: 'Jobs you never knew existed.',
-    intro: 'Why stick to the usual 9-to-5? We have collected 100+ unique job profiles, from remote gigs to once-in-a-lifetime roles.',
-    badges: ['100+ job profiles', 'Remote & on-site', 'Beyond the 9-to-5'],
-    examplesTitle: 'A few of the profiles inside',
+    title: 'Unique Career Guides',
+    text: 'Careers you never knew existed. Guides to 100+ unusual careers, from AI voice actor to yacht steward.',
+    cta: 'Explore Careers',
+    ctaLong: 'See all 100+ career guides on Telegram',
+    headline: 'Careers you never knew existed.',
+    intro: 'Why stick to the usual 9-to-5? Learn about 100+ unusual careers: what the work is like, the skills it needs and how people get started. ONEZYRA is not a recruitment or placement agency.',
+    badges: ['100+ career guides', 'Remote & on-site careers', 'Beyond the 9-to-5'],
+    examplesTitle: 'A few of the careers inside',
     moreWide: true,
     examples: [
       [Mic, 'Hindi voice actor for AI'],
@@ -130,10 +88,10 @@ const CATEGORIES = [
       [Sparkle, '+ 100 more'],
     ],
     provides: [
-      ['What the job is:', 'a simple explanation of the role and a typical day'],
-      ['Who can apply:', 'eligibility, skills and location'],
-      ['What it pays:', 'salary details, wherever verified'],
-      ['Where to apply:', 'official application links'],
+      ['What the work is:', 'a simple explanation of the role and a typical day'],
+      ['Skills you need:', 'qualifications, skills and where the work is'],
+      ['Typical earnings:', 'general pay ranges, wherever reliable data exists'],
+      ['How to get started:', 'the first steps people take to enter the field'],
     ],
     accent: { ring: 'hover:border-orange-400/40', icon: 'text-orange-300', chip: 'bg-orange-400/10 border-orange-400/25', glow: 'rgba(251,146,60,0.14)', btn: 'text-orange-300', bar: 'from-orange-400/70' },
   },
@@ -221,7 +179,7 @@ function Detail({ c }) {
           </div>
         )}
 
-        <p className="mt-8 text-xs font-medium uppercase tracking-[0.16em] text-muted">{examples ? ({ jobs: 'For every job, you get', courses: 'For every course, you get', loan: 'For every option, you get' }[id]) : badges ? "Inside, you'll find" : 'What ONEZYRA provides'}</p>
+        <p className="mt-8 text-xs font-medium uppercase tracking-[0.16em] text-muted">{examples ? ({ jobs: 'Every career guide covers', courses: 'For every course, you get' }[id]) : id === 'loan' ? "What you'll learn" : badges ? "Inside, you'll find" : 'What ONEZYRA provides'}</p>
         <ul className="mt-4 space-y-3">
           {provides.map((p) => (
             <li key={Array.isArray(p) ? p[0] : p} className="flex gap-3 text-[15px] leading-snug text-soft">
@@ -281,10 +239,10 @@ export default function Guides() {
         <SectionHeading
           id="services-title"
           eyebrow="What we offer"
-          title="Four ways ONEZYRA opens doors"
-          description="Earning, money, learning and work. Tap a category to see everything we provide."
+          title="Three ways ONEZYRA opens doors"
+          description="Earning, learning and careers. Tap a category to see everything we provide."
         />
-        <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {CATEGORIES.map((c, i) => (
             <Reveal key={c.id} delay={i * 0.06} className="h-full">
               <Card c={c} onOpen={() => setOpen(c.id)} />

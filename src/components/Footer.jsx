@@ -4,11 +4,11 @@ import { TELEGRAM_SUPPORT_URL, PAYLOADS } from '../config/site'
 import { telegramLink } from '../lib/telegram'
 
 const LINKS = [
-  { label: 'Home', href: '#top' },
-  { label: 'Services', href: '#services' },
-  { label: 'How it works', href: '#how-it-works' },
-  { label: 'About', href: '#about' },
-  { label: 'FAQ', href: '#faq' },
+  { label: 'Home', href: '/#top' },
+  { label: 'Services', href: '/#services' },
+  { label: 'How it works', href: '/#how-it-works' },
+  { label: 'About', href: '/#about' },
+  { label: 'FAQ', href: '/#faq' },
 ]
 
 export default function Footer() {
@@ -51,8 +51,13 @@ export default function Footer() {
         </div>
 
         <div className="mt-14 flex flex-col gap-3 border-t border-line pt-6 text-xs text-muted sm:flex-row sm:items-center sm:justify-between">
-          <p>© 2026 ONEZYRA. All rights reserved. ONEZYRA is a service provider and opportunity discovery platform, not a direct lender or recruitment company. Earnings and loan approvals are never guaranteed.</p>
-          <a href="#top" className="transition-colors hover:text-white">Back to top ↑</a>
+          <p>© 2026 ONEZYRA. All rights reserved. ONEZYRA is an education and information platform, not a recruitment agency. Earnings are never guaranteed.</p>
+          <div className="flex flex-wrap gap-x-5 gap-y-2">
+            <a href="/contact" className="transition-colors hover:text-white">Contact</a>
+            <a href="/privacy" className="transition-colors hover:text-white">Privacy</a>
+            <a href="/terms" className="transition-colors hover:text-white">Terms</a>
+            <a href="/refund" className="transition-colors hover:text-white">Refund</a>
+          </div>
         </div>
       </div>
 
