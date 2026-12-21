@@ -4,8 +4,8 @@ import SectionHeading from './ui/SectionHeading'
 import Reveal from './ui/Reveal'
 import Modal from './ui/Modal'
 import Button from './ui/Button'
-import { PRODUCTS } from '../config/site'
-import { BuyButton } from './Pricing'
+import { PAYLOADS } from '../config/site'
+import { telegramLink } from '../lib/telegram'
 
 // Each category carries its own accent (green, blue, purple, orange).
 const CATEGORIES = [
@@ -15,6 +15,7 @@ const CATEGORIES = [
     title: 'Easy to Earn Money',
     text: 'Turn your free time into extra income. 35+ handpicked apps that pay you for reviews, games and simple tasks, with zero investment.',
     cta: 'Explore & Earn',
+    ctaLong: 'Get the 35+ app list on Telegram',
     headline: 'Your phone can earn for you.',
     intro: "We've tested and listed 35+ apps where everyday people earn extra income from home. No experience and no investment needed.",
     badges: ['Zero investment', 'No gambling apps', 'Tried by us first'],
@@ -34,6 +35,7 @@ const CATEGORIES = [
     title: 'Loan Services',
     text: 'Borrow smart. Borrow safe. Easy-apply loan apps and one simple form that connects you with multiple lenders.',
     cta: 'Explore Loan Options',
+    ctaLong: 'Find your loan on Telegram',
     headline: 'The right loan, from the right place.',
     intro: 'Easy-apply loan apps and lenders in one place. Compare the real cost, then apply directly on their official link.',
     badges: ['One form, many lenders', 'Compare before you apply', 'Safe Loan Guide included'],
@@ -75,6 +77,7 @@ const CATEGORIES = [
     title: 'Courses & Skills',
     text: 'Learn a skill. Earn a better future. 25+ practical courses, from AI and Meta Ads to starting a business under ₹10,000.',
     cta: 'Start Learning',
+    ctaLong: 'See all courses on Telegram',
     headline: 'Learn a skill. Earn a better future.',
     intro: 'Practical, beginner-friendly courses you can use from day one: at work, in your own business or for your personal growth.',
     badges: ['25+ courses', 'Beginner-friendly', 'Practical skills'],
@@ -97,7 +100,7 @@ const CATEGORIES = [
       ['What you learn:', 'a clear syllabus for every course'],
       ['How long it takes:', 'duration and format, so you can plan your time'],
       ['Who it is for:', 'students, professionals, homemakers and business owners'],
-      ['How to join:', 'instant access in your member area after payment'],
+      ['How to join:', 'simple enrollment through our official Telegram bot'],
     ],
     accent: { ring: 'hover:border-violet-400/40', icon: 'text-violet-300', chip: 'bg-violet-400/10 border-violet-400/25', glow: 'rgba(167,139,250,0.16)', btn: 'text-violet-300', bar: 'from-violet-400/70' },
   },
@@ -107,6 +110,7 @@ const CATEGORIES = [
     title: 'Unique Job Opportunities',
     text: 'Jobs you never knew existed. 100+ unique job profiles, from AI voice actor to yacht steward, beyond the usual 9-to-5.',
     cta: 'Explore Jobs',
+    ctaLong: 'See all 100+ jobs on Telegram',
     headline: 'Jobs you never knew existed.',
     intro: 'Why stick to the usual 9-to-5? We have collected 100+ unique job profiles, from remote gigs to once-in-a-lifetime roles.',
     badges: ['100+ job profiles', 'Remote & on-site', 'Beyond the 9-to-5'],
@@ -169,7 +173,7 @@ function Card({ c, onOpen }) {
 }
 
 function Detail({ c }) {
-  const { icon: Icon, title, headline, intro, badges, examples, examplesTitle, moreWide, highlight, provides, guide, story, accent, id } = c
+  const { icon: Icon, title, headline, intro, badges, examples, examplesTitle, moreWide, highlight, provides, guide, story, accent, cta, ctaLong, id } = c
   return (
     <div>
       <div className={`h-1 w-full bg-gradient-to-r ${accent.bar} to-transparent`} />
@@ -258,10 +262,10 @@ function Detail({ c }) {
 
 
         <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
-          <BuyButton productId={id} variant="violet" className="h-12 w-full px-7 sm:w-auto">
-            Unlock for ₹{PRODUCTS.find((p) => p.id === id)?.price}
-          </BuyButton>
-          <span className="text-center text-xs text-muted sm:text-left">One-time payment · UPI, cards, net banking</span>
+          <Button href={telegramLink(PAYLOADS.getStarted)} external variant="violet" size="lg" className="w-full sm:w-auto">
+            {ctaLong || `${cta} on Telegram`} <ArrowUpRight className="h-4 w-4" />
+          </Button>
+          <span className="text-center text-xs text-muted sm:text-left">Opens our official Telegram bot</span>
         </div>
       </div>
     </div>

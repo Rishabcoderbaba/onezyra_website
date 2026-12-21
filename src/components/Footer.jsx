@@ -4,17 +4,11 @@ import { TELEGRAM_SUPPORT_URL, PAYLOADS } from '../config/site'
 import { telegramLink } from '../lib/telegram'
 
 const LINKS = [
-  { label: 'Home', href: '/' },
-  { label: 'Services', href: '/#services' },
-  { label: 'Pricing', href: '/#pricing' },
-  { label: 'About', href: '/#about' },
-  { label: 'FAQ', href: '/#faq' },
-]
-const LEGAL = [
-  { label: 'Contact us', href: '/contact' },
-  { label: 'Privacy Policy', href: '/privacy' },
-  { label: 'Terms & Conditions', href: '/terms' },
-  { label: 'Refund Policy', href: '/refund' },
+  { label: 'Home', href: '#top' },
+  { label: 'Services', href: '#services' },
+  { label: 'How it works', href: '#how-it-works' },
+  { label: 'About', href: '#about' },
+  { label: 'FAQ', href: '#faq' },
 ]
 
 export default function Footer() {
@@ -31,15 +25,6 @@ export default function Footer() {
 
           <nav aria-label="Footer" className="flex flex-col gap-10 sm:flex-row sm:gap-16">
             <ul className="grid grid-cols-2 gap-x-10 gap-y-3 sm:grid-cols-1">
-              {LEGAL.map((l) => (
-                <li key={l.href}>
-                  <a href={l.href} className="text-sm text-soft transition-colors hover:text-white">
-                    {l.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-            <ul className="order-first grid grid-cols-2 gap-x-10 gap-y-3 sm:grid-cols-1">
               {LINKS.map((l) => (
                 <li key={l.href}>
                   <a href={l.href} className="text-sm text-soft transition-colors hover:text-white">
@@ -67,7 +52,7 @@ export default function Footer() {
 
         <div className="mt-14 flex flex-col gap-3 border-t border-line pt-6 text-xs text-muted sm:flex-row sm:items-center sm:justify-between">
           <p>© 2026 ONEZYRA. All rights reserved. ONEZYRA is a service provider and opportunity discovery platform, not a direct lender or recruitment company. Earnings and loan approvals are never guaranteed.</p>
-          <a href="#main" className="transition-colors hover:text-white">Back to top ↑</a>
+          <a href="#top" className="transition-colors hover:text-white">Back to top ↑</a>
         </div>
       </div>
 
