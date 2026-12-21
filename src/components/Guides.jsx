@@ -4,8 +4,9 @@ import SectionHeading from './ui/SectionHeading'
 import Reveal from './ui/Reveal'
 import Modal from './ui/Modal'
 import Button from './ui/Button'
-import { PAYLOADS } from '../config/site'
+import { PAYLOADS, PRODUCTS } from '../config/site'
 import { telegramLink } from '../lib/telegram'
+import { BuyButton } from './Pricing'
 
 // Each category carries its own accent (green, blue, purple, orange).
 const CATEGORIES = [
@@ -173,7 +174,7 @@ function Card({ c, onOpen }) {
 }
 
 function Detail({ c }) {
-  const { icon: Icon, title, headline, intro, badges, examples, examplesTitle, moreWide, highlight, provides, guide, story, accent, cta, ctaLong, id } = c
+  const { icon: Icon, title, headline, intro, badges, examples, examplesTitle, moreWide, highlight, provides, guide, story, accent, id } = c
   return (
     <div>
       <div className={`h-1 w-full bg-gradient-to-r ${accent.bar} to-transparent`} />
@@ -262,10 +263,12 @@ function Detail({ c }) {
 
 
         <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
-          <Button href={telegramLink(PAYLOADS.getStarted)} external variant="violet" size="lg" className="w-full sm:w-auto">
-            {ctaLong || `${cta} on Telegram`} <ArrowUpRight className="h-4 w-4" />
-          </Button>
-          <span className="text-center text-xs text-muted sm:text-left">Opens our official Telegram bot</span>
+          <BuyButton productId={id} variant="violet" className="h-12 w-full px-7 sm:w-auto">
+            Unlock for ₹{PRODUCTS.find((p) => p.id === id)?.price}
+          </BuyButton>
+          <a href={telegramLink(PAYLOADS.getStarted)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-1.5 text-sm text-muted transition-colors hover:text-white">
+            Questions? Ask on Telegram <ArrowUpRight className="h-4 w-4" />
+          </a>
         </div>
       </div>
     </div>

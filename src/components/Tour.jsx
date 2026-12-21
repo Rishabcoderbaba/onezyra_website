@@ -4,14 +4,12 @@ import { Volume2, VolumeX, Play, ArrowUpRight, Globe, LayoutGrid, Send, Star } f
 import SectionHeading from './ui/SectionHeading'
 import Reveal from './ui/Reveal'
 import Button from './ui/Button'
-import { PAYLOADS } from '../config/site'
-import { telegramLink } from '../lib/telegram'
 
 const POINTS = [
-  { icon: Globe, text: 'Open onezyra.in, no sign-up needed' },
+  { icon: Globe, text: 'Open onezyra.in and create a free account' },
   { icon: LayoutGrid, text: 'Pick the category you need' },
-  { icon: Send, text: 'Open our official Telegram bot' },
-  { icon: Star, text: 'Pay with Telegram Stars and get access right in the bot' },
+  { icon: Star, text: 'Pay securely with UPI, card or net banking' },
+  { icon: Send, text: 'Open it in your member area and private Telegram group' },
 ]
 
 export default function Tour() {
@@ -68,8 +66,8 @@ export default function Tour() {
           </ul>
           <Reveal delay={0.4}>
             <div className="mt-10">
-              <Button href={telegramLink(PAYLOADS.getStarted)} external variant="violet" size="lg">
-                Try it on Telegram <ArrowUpRight className="h-4 w-4" />
+              <Button href="#pricing" variant="violet" size="lg">
+                See pricing <ArrowUpRight className="h-4 w-4" />
               </Button>
             </div>
           </Reveal>

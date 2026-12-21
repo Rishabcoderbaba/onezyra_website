@@ -1,10 +1,9 @@
 import { motion } from 'framer-motion'
-import { ArrowRight, ArrowUpRight, ShieldCheck, Users, UserX } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, ShieldCheck, Users, Zap } from 'lucide-react'
 import BotPreview from './BotPreview'
 import Button from './ui/Button'
 import { ease } from './ui/Reveal'
-import { PAYLOADS, TELEGRAM_SUBSCRIBERS } from '../config/site'
-import { telegramLink } from '../lib/telegram'
+import { TELEGRAM_SUBSCRIBERS } from '../config/site'
 
 const fade = (delay) => ({
   initial: { opacity: 0, y: 16, filter: 'blur(6px)' },
@@ -61,8 +60,8 @@ function Backdrop() {
 }
 
 const TRUST = [
-  { icon: ShieldCheck, t: 'Official Telegram bot' },
-  { icon: UserX, t: 'No sign-up needed' },
+  { icon: ShieldCheck, t: 'Secure Razorpay payments' },
+  { icon: Zap, t: 'Instant access after payment' },
   { icon: Users, t: `${TELEGRAM_SUBSCRIBERS} Telegram subscribers` },
 ]
 
@@ -97,7 +96,7 @@ export default function Hero() {
               Explore Services
               <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" />
             </Button>
-            <Button href={telegramLink(PAYLOADS.getStarted)} external variant="violet" size="lg" className="w-full sm:w-auto">
+            <Button href="#pricing" variant="violet" size="lg" className="w-full sm:w-auto">
               Get Started
               <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
             </Button>

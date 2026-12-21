@@ -67,3 +67,31 @@ The site can be installed as an app on Android, iPhone and desktop:
 - `public/sw.js` is the service worker. It caches the app so it opens fast and works offline. Bump `CACHE` in it after big changes.
 - The **Install app** button (menu bar and mobile menu) opens the browser's install prompt. Where the browser has no prompt (iPhone Safari), it shows the steps instead.
 - For the Play Store: enter https://www.onezyra.in at https://www.pwabuilder.com to package it as an Android app.
+
+## Accounts, payments and member area
+
+Stack: **Supabase** (login + database + private files) and **Razorpay** (payments). Prices: each section ₹149, All Access ₹399, set in `supabase/schema.sql` (the server reads them from the database; `src/config/site.js` is only for display).
+
+### One-time setup
+1. **Supabase → SQL Editor**: paste and run `supabase/schema.sql`.
+2. **Supabase → Authentication → URL Configuration**: Site URL `https://www.onezyra.in`, and add `https://www.onezyra.in/**` and your Vercel preview URL to Redirect URLs.
+3. **Vercel → Project → Settings → Environment Variables** (Production + Preview). See `.env.example`:
+   - `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` (public)
+   - `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` (secret)
+   - `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET` (secret; use `rzp_test_…` keys first)
+   - `RAZORPAY_WEBHOOK_SECRET` (secret)
+4. **Razorpay → Webhooks**: URL `https://www.onezyra.in/api/razorpay-webhook`, events `payment.captured` and `order.paid`, and the same secret as `RAZORPAY_WEBHOOK_SECRET`.
+5. Redeploy on Vercel.
+6. Fill in `BUSINESS` in `src/config/site.js` (email, phone, address). Razorpay checks the Contact, Terms, Privacy and Refund pages.
+
+### Adding content for buyers
+- **Supabase → Table Editor → content**: one row per item (`section_id` = earn / loan / courses / jobs; `kind` = link, text or file).
+- Files: **Storage → content** bucket, inside a folder named after the section (e.g. `loan/safe-loan-guide.pdf`), then a `file` row with that `file_path`.
+- Private Telegram group per section: **Table Editor → products → telegram_link**.
+
+### API (Vercel functions in `/api`)
+- `POST /api/create-order` creates a Razorpay order. The price always comes from the database.
+- `POST /api/verify-payment` checks Razorpay's signature, then unlocks the section.
+- `POST /api/razorpay-webhook` unlocks even if the buyer closed the page. It is safe to call twice.
+
+Until the Supabase variables are set, the site works as before and the Unlock buttons open Telegram.

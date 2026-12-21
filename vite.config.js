@@ -11,5 +11,6 @@ export default defineConfig({
     outDir: process.env.SINGLE ? 'dist-single' : 'dist',
     target: 'es2020',
     cssMinify: true,
+    chunkSizeWarningLimit: 600, // main bundle ~500 kB (React, Framer Motion); Supabase loads separately
   },
 })

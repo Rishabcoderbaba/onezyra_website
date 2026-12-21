@@ -24,15 +24,23 @@ const FAQS = [
   },
   {
     q: 'How can I access premium sections?',
-    a: "Tap the category you are interested in, then continue on our official Telegram bot, which guides you through the rest of the process.",
+    a: "Create a free account, choose a section for ₹149 or All Access for ₹399, and pay securely through Razorpay. The section unlocks instantly in your member area, together with its private Telegram group.",
   },
   {
     q: 'How does full access work?',
-    a: 'Full Access unlocks all available sections in one complete option. Ask for Full Access on our official Telegram bot to continue.',
+    a: "All Access unlocks all 4 sections for ₹399, a one-time payment that saves ₹197 compared with buying them one by one.",
   },
   {
     q: 'Where will I receive my purchased resources?',
-    a: 'Everything is handled through our official Telegram bot. That is where you complete the process and receive your access.',
+    a: "In your member area on onezyra.in (log in, then open My ONEZYRA), and in the section's private Telegram group.",
+  },
+  {
+    q: "Which payment methods can I use?",
+    a: "UPI, debit and credit cards, net banking and wallets, through Razorpay. We never see or store your card or UPI details.",
+  },
+  {
+    q: "Can I get a refund?",
+    a: "Access unlocks instantly, so purchases cannot be cancelled. You get a full refund if you were charged twice, or if money was deducted but access did not unlock and we could not fix it within 48 hours. See our Refund Policy for details.",
   },
   {
     q: 'How do I contact support?',

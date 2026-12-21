@@ -46,6 +46,12 @@
   .container-x {
     @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
   }
+  .field {
+    @apply h-12 w-full rounded-xl border border-line-strong bg-white/[0.03] px-4 text-[16px] text-white outline-none transition-colors placeholder:text-muted/70 hover:border-white/20 focus:border-violet-400/60;
+  }
+  .label {
+    @apply mb-2 block text-sm font-medium text-soft;
+  }
   .text-gradient {
     background: linear-gradient(180deg, #ffffff 0%, #c9c2e8 55%, #8f7fd6 100%);
     -webkit-background-clip: text;
