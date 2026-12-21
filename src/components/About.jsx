@@ -7,14 +7,14 @@ const POINTS = [
   {
     icon: Layers,
     title: 'What we provide',
-    text: 'Earning guides, skill-building courses and unique career guides, on one platform.',
-    more: 'Three categories: Easy to Earn Money, Courses & Skills, and Unique Career Guides. Each one is explained simply, with what you need to know before you start.',
+    text: 'Income opportunities, financial services, skill-building courses and unique career options, on one platform.',
+    more: 'Four categories: Easy to Earn Money, Loan Services, Courses & Skills, and Unique Job Opportunities. Each one is explained simply, with what you need to know before you start.',
   },
   {
     icon: Users,
     title: 'Who it is for',
     text: 'Students, working professionals, entrepreneurs, homemakers, freelancers and job seekers.',
-    more: 'Whether you want an extra income, a new skill or a different kind of career, ONEZYRA helps you find options that match your interests, skills and ambitions.',
+    more: 'Whether you want an extra income, a loan from a trusted provider, a new skill or a different kind of job, ONEZYRA helps you find options that match your interests, skills and ambitions.',
   },
   {
     icon: Sparkles,
@@ -26,7 +26,7 @@ const POINTS = [
     icon: ShieldCheck,
     title: 'Our role',
     text: 'A digital service provider that helps you discover options. The final decision is always yours.',
-    more: 'ONEZYRA is an education and information platform. We are not a recruitment or placement agency, and earnings depend on each platform and your effort.',
+    more: 'ONEZYRA is not a direct lender or a recruitment company. Loans are approved by lenders, jobs are offered by employers, and earnings depend on each platform.',
   },
 ]
 
@@ -93,7 +93,7 @@ export default function About() {
             <div className="space-y-5 text-[17px] leading-relaxed text-soft">
               <p>
                 ONEZYRA is an all-in-one digital opportunity platform designed to help individuals explore new income
-                opportunities, develop valuable skills, and discover unique career opportunities.
+                opportunities, access financial services, develop valuable skills, and discover unique career opportunities.
               </p>
               <p>
                 Our mission is to bridge the gap between people and opportunities by bringing multiple resources together on

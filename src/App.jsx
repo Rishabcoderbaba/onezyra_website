@@ -10,13 +10,8 @@ import FAQ from './components/FAQ'
 import Reviews from './components/Reviews'
 import CTA from './components/CTA'
 import Footer from './components/Footer'
-import { Contact, Privacy, Terms, Refund, NotFound } from './pages/Legal'
 
-const PAGES = { '/contact': Contact, '/privacy': Privacy, '/terms': Terms, '/refund': Refund }
-
-export default function App({ path = '/' }) {
-  const p = path.replace(/\/+$/, '') || '/'
-  const Page = p === '/' ? null : PAGES[p] || NotFound
+export default function App() {
   return (
     <MotionConfig reducedMotion="user">
       <a href="#about" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:text-ink">
@@ -24,21 +19,15 @@ export default function App({ path = '/' }) {
       </a>
       <Navbar />
       <main>
-        {Page ? (
-          <Page />
-        ) : (
-          <>
-            <Hero />
-            <About />
-            <Guides />
-            <HowItWorks />
-            <Tour />
-            <Mission />
-            <Reviews />
-            <FAQ />
-            <CTA />
-          </>
-        )}
+        <Hero />
+        <About />
+        <Guides />
+        <HowItWorks />
+        <Tour />
+        <Mission />
+        <Reviews />
+        <FAQ />
+        <CTA />
       </main>
       <Footer />
     </MotionConfig>

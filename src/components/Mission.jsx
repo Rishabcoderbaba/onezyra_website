@@ -3,9 +3,9 @@ import SectionHeading from './ui/SectionHeading'
 import Reveal from './ui/Reveal'
 
 const WHY = [
-  { icon: Boxes, title: 'One platform', text: 'Earning, courses and careers, without jumping between dozens of apps.' },
+  { icon: Boxes, title: 'One platform', text: 'Earning, loans, courses and jobs, without jumping between dozens of apps.' },
   { icon: Eye, title: 'Clear information', text: 'Simple explanations so you understand an option before you choose it.' },
-  { icon: Scale, title: 'Honest by default', text: 'No guaranteed earnings, no fake promises, just clear information.' },
+  { icon: Scale, title: 'Honest by default', text: 'No guaranteed earnings, no guaranteed loan approvals, no fake promises.' },
   { icon: Send, title: 'Easy to reach', text: 'Everything runs through our official Telegram bot. No forms, no sign-up.' },
 ]
 
@@ -42,7 +42,7 @@ export default function Mission() {
             {
               icon: Target,
               label: 'Our mission',
-              text: 'To bring earning guides, practical courses and career guides together, explained simply and honestly.',
+              text: 'To bring earning opportunities, financial services, practical courses and unique jobs together, explained simply and honestly.',
             },
           ].map(({ icon: Icon, label, text }, i) => (
             <Reveal key={label} delay={0.1 + i * 0.08} className="h-full">

@@ -40,20 +40,9 @@ export const REVIEWS = []
 export const TELEGRAM_SUBSCRIBERS = '2,700+'
 
 export const NAV_LINKS = [
-  { label: 'About', href: '/#about' },
-  { label: 'Services', href: '/#services' },
-  { label: 'How it works', href: '/#how-it-works' },
-  { label: 'Tour', href: '/#tour' },
-  { label: 'FAQ', href: '/#faq' },
+  { label: 'About', href: '#about' },
+  { label: 'Services', href: '#services' },
+  { label: 'How it works', href: '#how-it-works' },
+  { label: 'Tour', href: '#tour' },
+  { label: 'FAQ', href: '#faq' },
 ]
-
-// Business details shown on the Contact, Terms and Privacy pages.
-// Fill these in: payment gateways check them.
-export const BUSINESS = {
-  name: 'ONEZYRA',
-  legalName: '', // your name or registered business name
-  email: '', // e.g. support@onezyra.in
-  phone: '', // e.g. +91 98xxxxxxxx
-  address: '', // full postal address
-  city: '', // used for "courts of …" in the Terms
-}
