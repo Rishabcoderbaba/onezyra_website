@@ -3,8 +3,6 @@ import { useNavigate } from 'react-router-dom'
 import { loadSupabase, backendReady } from './supabase'
 import { checkout, CheckoutCancelled } from './checkout'
 import { productName } from '../config/site'
-import { telegramLink } from './telegram'
-import { PAYLOADS } from '../config/site'
 
 const AuthCtx = createContext(null)
 export const useAuth = () => useContext(AuthCtx)
@@ -67,7 +65,7 @@ export function AuthProvider({ children }) {
   const buy = useCallback(
     async (productId) => {
       if (!backendReady) {
-        window.open(telegramLink(PAYLOADS.getStarted), '_blank', 'noopener')
+        notify('Payments are being switched on. Please check back in a little while.', 'info')
         return
       }
       if (!session) {

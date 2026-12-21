@@ -4,8 +4,7 @@ import SectionHeading from './ui/SectionHeading'
 import Reveal from './ui/Reveal'
 import Modal from './ui/Modal'
 import Button from './ui/Button'
-import { PAYLOADS, PRODUCTS } from '../config/site'
-import { telegramLink } from '../lib/telegram'
+import { PRODUCTS } from '../config/site'
 import { BuyButton } from './Pricing'
 
 // Each category carries its own accent (green, blue, purple, orange).
@@ -266,9 +265,7 @@ function Detail({ c }) {
           <BuyButton productId={id} variant="violet" className="h-12 w-full px-7 sm:w-auto">
             Unlock for ₹{PRODUCTS.find((p) => p.id === id)?.price}
           </BuyButton>
-          <a href={telegramLink(PAYLOADS.getStarted)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-1.5 text-sm text-muted transition-colors hover:text-white">
-            Questions? Ask on Telegram <ArrowUpRight className="h-4 w-4" />
-          </a>
+          <span className="text-center text-xs text-muted sm:text-left">One-time payment · UPI, cards, net banking</span>
         </div>
       </div>
     </div>
