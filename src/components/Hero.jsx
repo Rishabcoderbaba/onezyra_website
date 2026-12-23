@@ -89,7 +89,7 @@ export default function Hero() {
           </motion.h1>
 
           <motion.p {...fade(0.22)} className="mt-6 max-w-lg text-base leading-relaxed text-muted sm:text-lg">
-            An all-in-one digital opportunity platform for earning, financial services, premium courses and unique jobs.
+            35+ zero-investment earning apps, 25+ practical courses, 100+ unique career ideas and a safe loan guide. All in one place, on Telegram.
           </motion.p>
 
           <motion.div {...fade(0.34)} className="mt-10 flex w-full flex-col items-center gap-3 sm:w-auto sm:flex-row">

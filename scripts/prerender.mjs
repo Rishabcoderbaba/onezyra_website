@@ -1,14 +1,34 @@
-// Puts the rendered page HTML into dist/index.html so search engines
-// see all text without running JavaScript.
-import { readFile, writeFile, rm } from 'node:fs/promises'
+// Pre-renders the public pages so search engines see all text without JavaScript.
+import { readFile, writeFile, rm, mkdir } from 'node:fs/promises'
 import { pathToFileURL } from 'node:url'
-import { resolve } from 'node:path'
+import { resolve, dirname } from 'node:path'
 
-const ssrEntry = resolve('dist-ssr/entry-server.js')
-const { render } = await import(pathToFileURL(ssrEntry).href)
-const file = resolve('dist/index.html')
-const html = await readFile(file, 'utf8')
-if (!html.includes('<div id="root"></div>')) throw new Error('#root placeholder not found')
-await writeFile(file, html.replace('<div id="root"></div>', `<div id="root">${render()}</div>`))
+const SITE = 'https://www.onezyra.in'
+const PAGES = {
+  '/': null,
+  '/privacy': 'Privacy Policy',
+  '/terms': 'Terms & Conditions',
+  '/refund': 'Refund & Cancellation Policy',
+  '/404': 'Page not found',
+  '/contact': 'Contact us',
+}
+
+const { render } = await import(pathToFileURL(resolve('dist-ssr/entry-server.js')).href)
+const template = await readFile(resolve('dist/index.html'), 'utf8')
+if (!template.includes('<div id="root"></div>')) throw new Error('#root placeholder not found')
+
+
+for (const [route, title] of Object.entries(PAGES)) {
+  let html = template.replace('<div id="root"></div>', `<div id="root">${render(route)}</div>`)
+  if (title) {
+    html = html
+      .replace(/<title>[^<]*<\/title>/, `<title>${title} · ONEZYRA</title>`)
+      .replace(`<link rel="canonical" href="${SITE}/" />`, `<link rel="canonical" href="${SITE}${route}" />`)
+      .replace(`<meta property="og:url" content="${SITE}/" />`, `<meta property="og:url" content="${SITE}${route}" />`)
+  }
+  const out = route === '/' ? resolve('dist/index.html') : route === '/404' ? resolve('dist/404.html') : resolve(`dist${route}/index.html`)
+  await mkdir(dirname(out), { recursive: true })
+  await writeFile(out, html)
+}
 await rm('dist-ssr', { recursive: true, force: true })
-console.log('prerendered dist/index.html')
+console.log('prerendered', Object.keys(PAGES).join(' '))

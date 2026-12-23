@@ -36,11 +36,11 @@ function Bubble({ me, children }) {
 
 export default function BotPreview() {
   const reduce = useReducedMotion()
-  const [step, setStep] = useState(reduce ? LAST : 0)
+  const [step, setStep] = useState(reduce ? LAST : 2)
 
   useEffect(() => {
     if (reduce) return
-    const id = setTimeout(() => setStep((s) => (s >= LAST ? 0 : s + 1)), timings[step])
+    const id = setTimeout(() => setStep((s) => (s >= LAST ? 2 : s + 1)), timings[step])
     return () => clearTimeout(id)
   }, [step, reduce])
 
