@@ -15,14 +15,6 @@ const FAQS = [
     a: 'Four categories: Easy to Earn Money, Loan Services, Courses & Skills, and Unique Job Opportunities. Pick what interests you and continue on our official Telegram bot.',
   },
   {
-    q: 'Is ONEZYRA a lender or a recruitment company?',
-    a: 'No. ONEZYRA is a service provider and opportunity discovery platform. We do not provide or approve loans, and we do not hire for other companies. You apply directly with the provider you choose.',
-  },
-  {
-    q: 'Are earnings or loan approvals guaranteed?',
-    a: 'No. Earnings depend on the app or platform and on your own effort, and every loan decision is made by the lender. We will never promise guaranteed income or guaranteed approval.',
-  },
-  {
     q: 'How can I access premium sections?',
     a: "Tap the category you are interested in, then continue on our official Telegram bot, which guides you through the rest of the process.",
   },
