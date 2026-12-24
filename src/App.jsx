@@ -30,9 +30,9 @@ export default function App({ path = '/' }) {
         ) : (
           <>
             <Hero />
+            <Inside />
             <About />
             <Guides />
-            <Inside />
             <HowItWorks />
             <Tour />
             <Mission />
