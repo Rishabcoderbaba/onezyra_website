@@ -37,7 +37,7 @@ export async function GET(request) {
     const chunk = await Promise.all(
       blobs.slice(i, i + 20).map(async (b) => {
         try {
-          const l = await readLead(b.pathname)
+          const l = await readLead(b.url || b.pathname)
           return l && { ...l, path: b.pathname }
         } catch (e) {
           console.error('admin: could not read', b.pathname, e && e.message)

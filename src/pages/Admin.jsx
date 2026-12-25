@@ -18,6 +18,7 @@ const setPw = (v) => { try { v ? sessionStorage.setItem(KEY, v) : sessionStorage
 async function api(pw, method = 'GET', body, query = '') {
   const r = await fetch(`/api/admin${query}`, {
     method,
+    cache: 'no-store',
     headers: { authorization: `Bearer ${pw}`, ...(body ? { 'content-type': 'application/json' } : {}) },
     body: body ? JSON.stringify(body) : undefined,
   })
