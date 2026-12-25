@@ -31,6 +31,7 @@ export async function GET(request) {
     cursor = page.hasMore ? page.cursor : undefined
   } while (cursor && blobs.length < 5000)
   blobs.sort((a, b) => (a.pathname < b.pathname ? 1 : -1))
+  console.log('admin: listed', blobs.length, 'leads')
   const leads = []
   for (let i = 0; i < blobs.length; i += 20) {
     const chunk = await Promise.all(
@@ -38,7 +39,8 @@ export async function GET(request) {
         try {
           const l = await readLead(b.pathname)
           return l && { ...l, path: b.pathname }
-        } catch {
+        } catch (e) {
+          console.error('admin: could not read', b.pathname, e && e.message)
           return null
         }
       }),
