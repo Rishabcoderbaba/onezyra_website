@@ -63,7 +63,7 @@ export function Privacy() {
       <div>
         <H>What we collect</H>
         <UL items={[
-          'On this website: only what you type into the membership form (your name, WhatsApp number, and optionally your Telegram username, city, interests and message). We use it only to contact you about the membership.',
+          'On this website: only what you type into the membership form (your name, WhatsApp number, Telegram username, city, and optionally your interests and message). We use it only to contact you about the membership.',
           'On Telegram: the details Telegram shares when you message our bot or join our channel, such as your Telegram name and username.',
           'If you buy: what you bought, the amount and the payment reference.',
         ]} />

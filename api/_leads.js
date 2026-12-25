@@ -26,7 +26,8 @@ export function parseLead(body) {
   const interests = Array.isArray(body.interests) ? [...new Set(body.interests.filter((i) => INTERESTS.includes(i)))] : []
   if (name.length < 2) return { error: 'Please enter your name' }
   if (!/^\+?\d{10,13}$/.test(phone)) return { error: 'Please enter a valid WhatsApp number' }
-  if (telegram && !/^[A-Za-z0-9_]{4,32}$/.test(telegram)) return { error: 'Telegram username looks wrong' }
+  if (!/^[A-Za-z0-9_]{4,32}$/.test(telegram)) return { error: 'Please enter your Telegram username' }
+  if (city.length < 2) return { error: 'Please enter your city' }
   if (body.consent !== true) return { error: 'Please tick the consent box' }
   return { lead: { name, phone, telegram, city, message, plan, interests } }
 }

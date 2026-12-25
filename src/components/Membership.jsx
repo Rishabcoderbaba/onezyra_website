@@ -43,10 +43,16 @@ function LeadForm() {
   const [error, setError] = useState('')
   const set = (k) => (e) => setF((s) => ({ ...s, [k]: e.target.type === 'checkbox' ? e.target.checked : e.target.value }))
   const toggle = (id) => setF((s) => ({ ...s, interests: s.interests.includes(id) ? s.interests.filter((x) => x !== id) : [...s.interests, id] }))
+  const allOn = f.interests.length === INTERESTS.length
+  const toggleAll = () => setF((s) => ({ ...s, interests: allOn ? [] : INTERESTS.map(([id]) => id) }))
 
   async function submit(e) {
     e.preventDefault()
     setError('')
+    if (f.name.trim().length < 2) return setError('Please enter your name')
+    if (!/^\+?\d{10,13}$/.test(f.phone.replace(/[\s-]/g, ''))) return setError('Please enter a valid WhatsApp number')
+    if (!/^@?[A-Za-z0-9_]{4,32}$/.test(f.telegram.trim())) return setError('Please enter your Telegram username')
+    if (f.city.trim().length < 2) return setError('Please enter your city')
     if (!f.consent) return setError('Please tick the consent box')
     setState('sending')
     try {
@@ -82,17 +88,21 @@ function LeadForm() {
         <Field label="WhatsApp number">
           <input className={input} value={f.phone} onChange={set('phone')} autoComplete="tel" inputMode="tel" maxLength={16} required placeholder="10-digit number" />
         </Field>
-        <Field label="Telegram username" optional>
-          <input className={input} value={f.telegram} onChange={set('telegram')} maxLength={33} placeholder="@username" />
+        <Field label="Telegram username">
+          <input className={input} value={f.telegram} onChange={set('telegram')} maxLength={33} required placeholder="@username" />
         </Field>
-        <Field label="City" optional>
-          <input className={input} value={f.city} onChange={set('city')} autoComplete="address-level2" maxLength={60} placeholder="e.g. Lucknow" />
+        <Field label="City">
+          <input className={input} value={f.city} onChange={set('city')} autoComplete="address-level2" maxLength={60} required placeholder="e.g. Lucknow" />
         </Field>
       </div>
 
       <fieldset className="mt-5">
         <legend className="mb-2 text-sm font-medium text-soft">What are you interested in?</legend>
         <div className="flex flex-wrap gap-2">
+          <button type="button" aria-pressed={allOn} onClick={toggleAll} className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-sm transition-colors ${allOn ? 'border-violet-400/60 bg-violet-500/20 text-white' : 'border-line-strong text-soft hover:text-white'}`}>
+            {allOn && <Check className="h-3.5 w-3.5" />}
+            All
+          </button>
           {INTERESTS.map(([id, label]) => {
             const on = f.interests.includes(id)
             return (
