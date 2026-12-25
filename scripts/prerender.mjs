@@ -27,7 +27,7 @@ for (const [route, title] of Object.entries(PAGES)) {
       .replace(/<title>[^<]*<\/title>/, `<title>${title} · ONEZYRA</title>`)
       .replace(`<link rel="canonical" href="${SITE}/" />`, `<link rel="canonical" href="${SITE}${route}" />`)
       .replace(`<meta property="og:url" content="${SITE}/" />`, `<meta property="og:url" content="${SITE}${route}" />`)
-    if (route === '/admin') html = html.replace('</head>', '<meta name="robots" content="noindex, nofollow" />\n</head>')
+    if (route === '/admin') html = html.replace(/<meta name="robots" content="[^"]*" \/>/, '<meta name="robots" content="noindex, nofollow" />')
   }
   const out = route === '/' ? resolve('dist/index.html') : route === '/404' ? resolve('dist/404.html') : resolve(`dist${route}/index.html`)
   await mkdir(dirname(out), { recursive: true })
