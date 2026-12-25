@@ -11,6 +11,7 @@ const PAGES = {
   '/refund': 'Refund & Cancellation Policy',
   '/404': 'Page not found',
   '/contact': 'Contact us',
+  '/admin': 'Admin',
 }
 
 const { render } = await import(pathToFileURL(resolve('dist-ssr/entry-server.js')).href)
@@ -19,12 +20,14 @@ if (!template.includes('<div id="root"></div>')) throw new Error('#root placehol
 
 
 for (const [route, title] of Object.entries(PAGES)) {
-  let html = template.replace('<div id="root"></div>', `<div id="root">${render(route)}</div>`)
+  // /admin is rendered in the browser only (it depends on the login state).
+  let html = route === '/admin' ? template : template.replace('<div id="root"></div>', `<div id="root">${render(route)}</div>`)
   if (title) {
     html = html
       .replace(/<title>[^<]*<\/title>/, `<title>${title} · ONEZYRA</title>`)
       .replace(`<link rel="canonical" href="${SITE}/" />`, `<link rel="canonical" href="${SITE}${route}" />`)
       .replace(`<meta property="og:url" content="${SITE}/" />`, `<meta property="og:url" content="${SITE}${route}" />`)
+    if (route === '/admin') html = html.replace('</head>', '<meta name="robots" content="noindex, nofollow" />\n</head>')
   }
   const out = route === '/' ? resolve('dist/index.html') : route === '/404' ? resolve('dist/404.html') : resolve(`dist${route}/index.html`)
   await mkdir(dirname(out), { recursive: true })

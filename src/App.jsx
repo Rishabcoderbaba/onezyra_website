@@ -3,6 +3,8 @@ import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import Guides from './components/Guides'
 import Inside from './components/Inside'
+import Membership from './components/Membership'
+import Admin from './pages/Admin'
 import HowItWorks from './components/HowItWorks'
 import About from './components/About'
 import Mission from './components/Mission'
@@ -18,6 +20,7 @@ const PAGES = { '/contact': Contact, '/privacy': Privacy, '/terms': Terms, '/ref
 export default function App({ path = '/' }) {
   const p = path.replace(/\/+$/, '') || '/'
   const Page = p === '/' ? null : PAGES[p] || NotFound
+  if (p === '/admin') return <main><Admin /></main>
   return (
     <MotionConfig reducedMotion="user">
       <a href="#about" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:text-ink">
@@ -31,6 +34,7 @@ export default function App({ path = '/' }) {
           <>
             <Hero />
             <Inside />
+            <Membership />
             <About />
             <Guides />
             <HowItWorks />

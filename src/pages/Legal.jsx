@@ -63,7 +63,7 @@ export function Privacy() {
       <div>
         <H>What we collect</H>
         <UL items={[
-          'On this website: nothing that identifies you. There are no accounts or forms here.',
+          'On this website: only what you type into the membership form (your name, WhatsApp number, and optionally your Telegram username, city, interests and message). We use it only to contact you about the membership.',
           'On Telegram: the details Telegram shares when you message our bot or join our channel, such as your Telegram name and username.',
           'If you buy: what you bought, the amount and the payment reference.',
         ]} />
@@ -82,7 +82,7 @@ export function Privacy() {
       </div>
       <div>
         <H>Who we share it with</H>
-        <p>We do not sell your personal data. We share it only with the services that run ONEZYRA: Telegram, our payment provider and Vercel (website hosting). Our guides may link to third-party apps and websites. If you sign up there, your details go to them under their own privacy policy.</p>
+        <p>We do not sell your personal data. We share it only with the services that run ONEZYRA: Telegram, our payment provider and Vercel (website hosting and storage of form details). Our guides may link to third-party apps and websites. If you sign up there, your details go to them under their own privacy policy.</p>
       </div>
       <div>
         <H>Your choices</H>
