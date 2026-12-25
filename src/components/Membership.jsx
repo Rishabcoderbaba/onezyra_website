@@ -157,14 +157,14 @@ export default function Membership() {
               <div className="rounded-3xl border border-violet-400/30 bg-gradient-to-b from-violet-500/[0.12] to-transparent p-6 sm:p-7">
                 <div className="flex items-center justify-between gap-3">
                   <p className="text-sm font-semibold uppercase tracking-[0.14em] text-violet-300">Monthly membership</p>
-                  <span className="inline-flex items-center gap-1 rounded-full bg-violet-400 px-2.5 py-0.5 text-xs font-semibold text-[#1e1240]"><Sparkles className="h-3 w-3" /> Launch price</span>
+                  <span className="inline-flex items-center gap-1 rounded-full bg-violet-400 px-2.5 py-0.5 text-xs font-semibold text-[#1e1240]"><Sparkles className="h-3 w-3" /> Launch offer</span>
                 </div>
                 <p className="mt-4 flex items-baseline gap-3">
                   <span className="text-5xl font-semibold tracking-[-0.04em] text-white">₹899</span>
                   <span className="text-lg text-muted line-through">₹999</span>
                   <span className="text-muted">/ month</span>
                 </p>
-                <p className="mt-2 text-sm text-muted">Launch price for our first members. The regular price is ₹999 a month.</p>
+                <p className="mt-2 text-sm text-muted">Launch offer, open to everyone. The regular price is ₹999 a month.</p>
                 <div className="mt-6 flex items-center gap-2 text-sm font-medium text-white"><CalendarClock className="h-4 w-4 text-violet-300" /> Every Sunday, 4 new updates:</div>
                 <ul className="mt-3 space-y-2.5">
                   {UPDATES.map((u) => (
