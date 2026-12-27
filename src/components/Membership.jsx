@@ -1,6 +1,7 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { CalendarClock, Check, CheckCircle2, Loader2, Sparkles } from 'lucide-react'
 import SectionHeading from './ui/SectionHeading'
+import { TELEGRAM_BOT_URL } from '../config/site'
 import Reveal from './ui/Reveal'
 
 const UPDATES = [
@@ -66,12 +67,20 @@ function LeadForm() {
     }
   }
 
+  // After a successful submit, send the visitor on to the Telegram bot.
+  useEffect(() => {
+    if (state !== 'done') return
+    const t = setTimeout(() => window.location.assign(TELEGRAM_BOT_URL), 2500)
+    return () => clearTimeout(t)
+  }, [state])
+
   if (state === 'done') {
     return (
       <div className="flex min-h-[420px] flex-col items-center justify-center rounded-3xl border border-emerald-400/30 bg-emerald-400/[0.06] p-8 text-center">
         <CheckCircle2 className="h-12 w-12 text-emerald-300" />
         <p className="mt-5 text-2xl font-semibold tracking-[-0.02em] text-white">Thank you, {f.name.split(' ')[0]}!</p>
-        <p className="mt-2 max-w-sm text-soft">We got your details. Our team will contact you on WhatsApp or Telegram soon.</p>
+        <p className="mt-2 max-w-sm text-soft">We got your details. Taking you to our Telegram bot to pick your membership…</p>
+        <a href={TELEGRAM_BOT_URL} target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-[15px] font-semibold text-ink hover:opacity-90">Open Telegram bot</a>
       </div>
     )
   }
