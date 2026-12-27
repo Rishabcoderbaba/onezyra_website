@@ -4,10 +4,10 @@ import SectionHeading from './ui/SectionHeading'
 import Reveal from './ui/Reveal'
 
 const UPDATES = [
-  { t: 'New earning apps', d: 'checked, with a step-by-step guide' },
-  { t: 'New unusual jobs', d: 'what the work is, the pay and where to apply' },
+  { t: 'New loan apps', d: 'safe options, with what to check first' },
+  { t: 'New jobs', d: 'what the work is, the pay and where to apply' },
+  { t: 'New easy-to-earn money apps', d: 'with a step-by-step guide' },
   { t: 'New courses', d: 'with the full syllabus' },
-  { t: 'Loan updates', d: 'new options and safety alerts' },
 ]
 
 const INTERESTS = [
@@ -156,9 +156,9 @@ export default function Membership() {
       <div className="container-x">
         <SectionHeading
           id="membership-title"
-          eyebrow="New · Membership"
-          title="Something new every Sunday"
-          description="New apps, jobs and courses come out every week. Members get 4 fresh, checked updates every Sunday on Telegram."
+          eyebrow="Membership"
+          title="New every week, straight to you"
+          description="Every week you get new loan apps, new jobs, new easy-to-earn money apps and new courses, right on Telegram."
         />
 
         <div className="mt-14 grid items-start gap-8 lg:grid-cols-[1fr_1.15fr]">
@@ -175,7 +175,7 @@ export default function Membership() {
                   <span className="text-muted">Stars / month</span>
                 </p>
                 <p className="mt-2 text-sm text-muted">Launch offer, open to everyone. The regular price is 999 Stars a month. You pay with Telegram Stars.</p>
-                <div className="mt-6 flex items-center gap-2 text-sm font-medium text-white"><CalendarClock className="h-4 w-4 text-violet-300" /> Every Sunday, 4 new updates:</div>
+                <div className="mt-6 flex items-center gap-2 text-sm font-medium text-white"><CalendarClock className="h-4 w-4 text-violet-300" /> Every week you get:</div>
                 <ul className="mt-3 space-y-2.5">
                   {UPDATES.map((u) => (
                     <li key={u.t} className="flex gap-2.5 text-[15px] leading-snug">

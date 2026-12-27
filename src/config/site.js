@@ -40,8 +40,8 @@ export const REVIEWS = []
 export const TELEGRAM_SUBSCRIBERS = '2,700+'
 
 export const NAV_LINKS = [
-  { label: 'Membership', href: '/#membership' },
   { label: 'About', href: '/#about' },
+  { label: 'Membership', href: '/#membership' },
   { label: 'Services', href: '/#services' },
   { label: 'How it works', href: '/#how-it-works' },
   { label: 'Tour', href: '/#tour' },
