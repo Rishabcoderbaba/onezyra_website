@@ -13,9 +13,9 @@ import FAQ from './components/FAQ'
 import Reviews from './components/Reviews'
 import CTA from './components/CTA'
 import Footer from './components/Footer'
-import { Contact, Privacy, Terms, Refund, NotFound } from './pages/Legal'
+import { Contact, Privacy, Terms, Refund, Delivery, NotFound } from './pages/Legal'
 
-const PAGES = { '/contact': Contact, '/privacy': Privacy, '/terms': Terms, '/refund': Refund }
+const PAGES = { '/contact': Contact, '/privacy': Privacy, '/terms': Terms, '/refund': Refund, '/delivery': Delivery }
 
 export default function App({ path = '/' }) {
   const p = path.replace(/\/+$/, '') || '/'

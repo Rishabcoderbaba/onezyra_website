@@ -1,7 +1,7 @@
 import { Mail, Phone, MapPin, Send } from 'lucide-react'
 import { BUSINESS, TELEGRAM_SUPPORT_URL } from '../config/site'
 
-const UPDATED = '21 December 2026'
+const UPDATED = '1 January 2027'
 const who = BUSINESS.legalName ? `${BUSINESS.name} (operated by ${BUSINESS.legalName})` : BUSINESS.name
 
 function Shell({ title, children }) {
@@ -37,7 +37,9 @@ function ContactLines() {
       {BUSINESS.address && (
         <li className="flex items-start gap-3"><MapPin className="mt-1 h-4 w-4 text-violet-300" /><span className="text-white">{BUSINESS.address}</span></li>
       )}
-      <li className="flex items-center gap-3"><Send className="h-4 w-4 text-violet-300" /><a className="text-white hover:underline" href={TELEGRAM_SUPPORT_URL} target="_blank" rel="noopener noreferrer">Telegram Support</a></li>
+      {!BUSINESS.email && !BUSINESS.phone && (
+        <li className="flex items-center gap-3"><Send className="h-4 w-4 text-violet-300" /><a className="text-white hover:underline" href={TELEGRAM_SUPPORT_URL} target="_blank" rel="noopener noreferrer">Telegram Support</a></li>
+      )}
     </ul>
   )
 }
@@ -50,7 +52,7 @@ export function Contact() {
       <ContactLines />
       <div>
         <H>Grievances</H>
-        <p>If you have a complaint, write to us with your Telegram username and payment details. We acknowledge complaints within 48 hours and aim to resolve them within 7 working days.</p>
+        <p>If you have a complaint, write to us with your name, email and payment ID. We acknowledge complaints within 48 hours and aim to resolve them within 7 working days.</p>
       </div>
     </Shell>
   )
@@ -64,7 +66,7 @@ export function Privacy() {
         <H>What we collect</H>
         <UL items={[
           'On this website: only what you type into the membership form (your name, WhatsApp number, Telegram username, city, and optionally your interests and message). We use it only to contact you about the membership.',
-          'On Telegram: the details Telegram shares when you message our bot or join our channel, such as your Telegram name and username.',
+          'When you pay: Instamojo collects your name, email, phone and payment details to process the payment and deliver your file. We receive your name, email, phone and payment ID, not your card or bank details.',
           'If you buy: what you bought, the amount and the payment reference.',
         ]} />
       </div>
@@ -82,7 +84,7 @@ export function Privacy() {
       </div>
       <div>
         <H>Who we share it with</H>
-        <p>We do not sell your personal data. We share it only with the services that run ONEZYRA: Telegram, our payment provider and Vercel (website hosting and storage of form details). Our guides may link to third-party apps and websites. If you sign up there, your details go to them under their own privacy policy.</p>
+        <p>We do not sell your personal data. We share it only with the services that run ONEZYRA: Instamojo (payments and file delivery) and Vercel (website hosting and storage of form details). Our guides may link to third-party apps and websites. If you sign up there, your details go to them under their own privacy policy.</p>
       </div>
       <div>
         <H>Your choices</H>
@@ -103,7 +105,7 @@ export function Terms() {
       <div>
         <H>What we offer</H>
         <p>
-          ONEZYRA offers digital learning content: earning app guides, practical courses, unique career guides and a loan guide. Paid content is sold and delivered through our official Telegram channel and bot, where the price is shown before you pay.
+          ONEZYRA offers digital learning content: earning app guides, practical courses, unique career guides and a loan guide. Paid guides are sold as downloadable PDFs. The price is shown on our website and on the secure Instamojo payment page before you pay. After payment, you get the file right away as a download and by email.
         </p>
       </div>
       <div>
@@ -147,7 +149,31 @@ export function Refund() {
       </div>
       <div>
         <H>How to ask</H>
-        <p>Contact us within 7 days of the payment with your Telegram username and the payment reference. Approved refunds go back to your original payment method within 5–7 working days.</p>
+        <p>Contact us within 7 days of the payment with your name, the email you paid with and the Instamojo payment ID. Approved refunds go back to your original payment method within 5–7 working days.</p>
+      </div>
+      <div>
+        <H>Contact</H>
+        <ContactLines />
+      </div>
+    </Shell>
+  )
+}
+
+export function Delivery() {
+  return (
+    <Shell title="Shipping & Delivery Policy">
+      <p>ONEZYRA sells only digital products (PDF guides). Nothing is shipped by post or courier, and there are no shipping charges.</p>
+      <div>
+        <H>How you receive your purchase</H>
+        <UL items={[
+          'Payments are processed securely by Instamojo.',
+          'Right after a successful payment, you can download your PDF from the payment confirmation page.',
+          'A download link is also sent to the email address you enter at checkout.',
+        ]} />
+      </div>
+      <div>
+        <H>Delivery time</H>
+        <p>Delivery is instant. If you do not receive the file within 2 hours, check your spam folder, then contact us with your payment ID and we will send it within 24 hours.</p>
       </div>
       <div>
         <H>Contact</H>

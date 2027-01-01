@@ -9,6 +9,7 @@ const PAGES = {
   '/privacy': 'Privacy Policy',
   '/terms': 'Terms & Conditions',
   '/refund': 'Refund & Cancellation Policy',
+  '/delivery': 'Shipping & Delivery Policy',
   '/404': 'Page not found',
   '/contact': 'Contact us',
   '/admin': 'Admin',
